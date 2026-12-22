@@ -1,0 +1,29 @@
+name: Sort reports
+
+# Reports from the website arrive as ordinary issues with [Playtest], [Balance] or [Bug] in the title. People who are not members cannot set labels, so this does.
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  issues: write
+
+jobs:
+  label:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          TITLE: ${{ github.event.issue.title }}
+          N: ${{ github.event.issue.number }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          case "$TITLE" in
+            "[Playtest]"*) l=playtest ;;
+            "[Balance]"*) l=balance ;;
+            "[Bug] Sound"*) l=bug,sound ;;
+            "[Bug]"*) l=bug ;;
+            *) exit 0 ;;
+          esac
+          gh issue edit "$N" --add-label "$l"
