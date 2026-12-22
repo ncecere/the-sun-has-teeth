@@ -87,11 +87,13 @@ jobs:
 
   release:
     name: Publish the downloads
-    if: github.ref_type == 'tag'
+    # GitHub sometimes has no Mac free and cancels that one start. A failed start still stops the release; a missing machine does not, and the log says so.
+    if: ${{ !cancelled() && github.ref_type == 'tag' && needs.test.result == 'success' && needs.build.result == 'success' && needs.start.result != 'failure' }}
     needs: [test, build, start]
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      actions: read
     steps:
       - uses: actions/checkout@v7
         with:
@@ -100,6 +102,14 @@ jobs:
         with:
           name: packages
           path: packages
+      - name: Which systems were started
+        run: |
+          jobs=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/jobs" --jq '.jobs[]|select(.name|startswith("Start it"))|.name+": "+.conclusion')
+          echo "$jobs" | tee -a "$GITHUB_STEP_SUMMARY"
+          for os in Windows Linux; do grep -q "on $os: success" <<<"$jobs" || { echo "$os was not started, so nothing is published"; exit 1; }; done
+          grep -q "on macOS: success" <<<"$jobs" || echo "::warning::No Mac was free. Run tools/try_package.sh on the macOS downloads by hand."
+        env:
+          GH_TOKEN: ${{ github.token }}
       - run: gh release create "$GITHUB_REF_NAME" packages/* --title "Playtest $GITHUB_REF_NAME" --notes-file docs/RELEASE_NOTES.md --verify-tag
         env:
           GH_TOKEN: ${{ github.token }}

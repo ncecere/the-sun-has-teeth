@@ -1,0 +1,40 @@
+name: Publish a finished run
+
+# For when GitHub had no Mac free: start the macOS downloads of that run on your own Mac with tools/try_package.sh, then publish the very same files here.
+on:
+  workflow_dispatch:
+    inputs:
+      run: { description: "Number of the Build run (from its address)", required: true }
+      tag: { description: "Its tag, for example v0.1.1", required: true }
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RUN: ${{ inputs.run }}
+      TAG: ${{ inputs.tag }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: refs/tags/${{ inputs.tag }}
+          sparse-checkout: docs
+      - name: The run belongs to the tag, and nothing in it failed
+        run: |
+          [[ $(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN" --jq .head_sha) == $(git rev-parse HEAD) ]]
+          jobs=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN/jobs" --jq '.jobs[]|.name+": "+.conclusion'); echo "$jobs"
+          ! grep -q ": failure" <<<"$jobs"
+          for j in "Rules and saves" "Start it on Windows" "Start it on Linux"; do grep -q "$j: success" <<<"$jobs"; done
+      - uses: actions/download-artifact@v8
+        with:
+          name: packages
+          path: packages
+          run-id: ${{ inputs.run }}
+          github-token: ${{ github.token }}
+      - run: cd packages && sha256sum -c SHA256SUMS.txt
+      - run: gh release create "$TAG" packages/* --title "Playtest $TAG" --notes-file docs/RELEASE_NOTES.md --verify-tag

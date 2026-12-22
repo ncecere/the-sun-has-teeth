@@ -30,7 +30,7 @@ Packages are unsigned (macOS is ad-hoc signed so that it runs locally). Shipping
 
 ## GitHub
 `main` on GitHub is a filtered copy of this project, without the raw image sheets and without the working history. `tools/publish.sh "what changed"` makes the next commit there; `tools/publish.sh "what changed" v0.1.1` also tags it, which publishes the downloads.
-Every push runs `.github/workflows/build.yml`: the rule tests, all six packages, and a start of each on Windows, macOS and Linux. The packages of any run are kept for 14 days. `tools/check.sh` needs a screen and is run by hand.
+Every push runs `.github/workflows/build.yml`: the rule tests, all six packages, and a start of each on Windows, macOS and Linux. The packages of any run are kept for 14 days. GitHub sometimes has no Mac free; then the release goes out with a warning, and the macOS downloads should be started by hand with `tools/try_package.sh`. *Publish a finished run* releases the files of an earlier run unchanged. `tools/check.sh` needs a screen and is run by hand.
 
 ## Storefront depots (placeholders)
 Upload is the owner's step. Layout: `builds/windows-full`, `linux-full`, `macos-full` as three depots of app `<APP_ID>`; the three demo folders as depots of `<DEMO_APP_ID>`.
