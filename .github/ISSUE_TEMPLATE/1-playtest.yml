@@ -22,7 +22,7 @@ body:
     attributes:
       label: "Version"
       description: "Title screen, bottom right. Say if it was the demo."
-      placeholder: "0.1.0"
+      placeholder: "0.1.1"
   - type: dropdown
     id: hero
     attributes:

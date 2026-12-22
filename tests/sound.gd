@@ -61,5 +61,13 @@ func _run() -> void:
 	ok(s.decks[s.cur].volume_db < -15, "and the music waits for it")
 	await create_timer(2.4).timeout
 	ok(s.decks[s.cur].volume_db > -6 and s.voices.all(func(v): return not v.has_meta("leaving") or v.playing), "then comes back")
+	for p in s.voices + s.decks + s.airs:  # leave nothing playing behind
+		p.stop()
+		p.stream = null
+	for d in [s.bank, s.takes, s.streams]: d.clear()
+	s.quiet = true
+	s.track = ""
+	s.air = ""
+	await create_timer(0.3).timeout
 	print("PASS" if fails == 0 else "FAILED %d" % fails, " of ", checks)
 	quit(0 if fails == 0 else 1)
