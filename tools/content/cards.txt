@@ -1,0 +1,251 @@
+# name | suit | spark | rarity | effects | flags | visual brief
+# Numbers are base/upgraded. See docs/AUTHORING.md for the effect vocabulary.
+@ shared
+Sounding|F|1|starter|deal 6/9||barbed bone harpoon in flight, red burst
+Salt Wall|S|1|starter|guard 5/8||salt-crusted sun shield
+Milk Tooth|F|0|starter|deal 3/5; ?fed: draw 1||cracked child's tooth before a red sun
+Rook Post|T|1|starter|draw 2/3||rook carrying a red ribbon
+Loose Change|T|0|common|spark 1/2|burn|flat sun-stamped coins spilling from a torn pocket
+Open Water|F|2|common|deal 7/10 all +3/4?hungry||a long wave sweeping three tiny boats aside
+Safe Conduct|S|1|common|guard 4/7; draw 1||a sealed folded letter held up like a shield
+Soft Landing|S|0|uncommon|guard 3/5; ?mem_ready: guard 3/5 again||a falling figure caught by a bank of white gulls
+Dawn Raid|F|1|uncommon|deal 5/8 x2?mem_played||two rowing boats with blades rushing out of a rising sun
+Kindling|T|1|uncommon|next spark 2/3; draw 2||an open palm sheltering a flame
+Gull Market|T|0|rare|draw 2/3|burn|gulls fighting over paper cards on a fish stall
+Last Ferry|S|2|rare|guard 13/18; hunger -1|burn|a tiny lit ferry leaving a black pier at night
+Motley Net|T|1|common|draw 1/2; wild||a net knotted from red, turquoise and gold rope
+Patchwork Sail|S|1|common|guard 5/8|motley|a sail sewn from three colours of cloth, full of wind
+Odd Oar|F|1|common|deal 5/8|motley|a broken oar mended with three colours of rope, swung
+Second Helping|T|1|uncommon|recall; draw 1/2||a bowl of black sky with a second moon being ladled in
+Long Memory|T|0|uncommon|memup 4/7|burn|an elephant-grey whale eye reflecting a house
+Chew the Rope|F|0|common|deal 2/4; ?mem_ready: draw 1||bone teeth gnawing through a taut rope
+Driftwood Club|F|1|common|deal 7/9 +4/6?tguard||a twisted driftwood club smashing a shell
+Bail Out|S|0|common|guard 3/5; ?low: guard 4/6||a wooden bucket throwing an arc of sea water
+Tar and Feather|S|1|common|guard 4/6; blunt 3/4||black tar and white feathers sticking to a claw
+Fair Trade|T|0|common|discard 1; draw 2/3|burn|two hands swapping a fish for a knife
+Cut Bait|T|1|uncommon|burnhand 1; spark 2/3||a knife slicing a fishing line over dark water
+Empty Berth|S|1|uncommon|burnhand 1; guard 11/15||an empty mooring between two huge black hulls
+Ballast|S|1|common|guard 7/10; ?small: guard 5/6||stones stacked in the belly of a small boat
+Stowaway|T|1|uncommon|recover 1; draw 0/1||eyes peering from a cargo crate
+Read the Wind|T|1|common|draw 2; next draw 1/2||a wet finger raised under racing paper clouds
+Storm Shutter|S|2|common|guard 12/16|keep|heavy wooden shutters braced against a red storm
+Hard Bargain|F|1|uncommon|deal 11/15; losehp 2||two fists gripping the same blade
+Skipping Stone|F|1|common|deal 4/6 x2; ?prevT: draw 1||a flat stone skipping with two sharp splashes
+Undertaker's Discount|F|2|uncommon|deal 12/16; ?kill: spark 2||a spade driven down into black earth under a sun
+Lifeboat|S|1|rare|guard 8/12; heal 3/5|burn|a white lifeboat cresting a black wave
+The Long Way Round|T|2/1|rare|power long_way 1|burn|a coast road winding around a giant tooth
+Sharpen the Question|T|1|uncommon|power sharpen 4/6|burn|a whetstone throwing gold sparks off a tooth
+Bread and Salt|S|1|uncommon|power bread_salt 4/6|burn|a torn loaf and a mound of salt on a dark table
+Red Sky|F|2|rare|deal 16/21 all; hunger 1||a vermilion sky falling in torn strips on black ships
+Full Stomach|S|1|common|guard 6/9; still next draw 1||an empty plate on a ship's table by moonlight
+Packed Lunch|T|0|uncommon|draw 1/2; ?unfed: spark 1|burn|a cloth-wrapped lunch on a stone step above the sea
+
+@ breakwater
+Tow Line|F|1|starter|deal 5/7 +1*surge||a taut rope and an iron hook biting into dark water
+Oilskin|S|1|starter|guard 5/7; ?surge2: guard 3/4||a yellow oilskin coat standing by itself in the rain
+Brace|S|1|starter|guard 6/9; surge 1||two boots planted against a wall of water
+Riptide|F|2|starter|deal 12/16 +3*surge; spend surge all||a curling wave under a red sun
+Slip Knot|T|0|common|surge 1/2; draw 1|burn|a rope knot sliding open over the sea
+Backwash|F|1|common|deal 5/8; surge 1||a wave dragging stones back down a beach
+Salt Apron|S|1|common|guard 5/7 +1*surge||a scale apron white with salt
+Short Cast|F|0|common|spend surge 1; deal 3/5 +5*spent||a short harpoon throw with a coil of slack rope
+Keelhaul|F|2|uncommon|deal 10/14; ?guard: deal 0 +1*guard cap10||a chained keel dragged across a red disc
+Sea Gate|S|2|uncommon|guard 12/16; next surge 1||an iron-toothed sea gate dropping
+Sounding Line|T|1|uncommon|spend surge all; draw 1/2 +1*spent||a black rope plunging past a tiny sun into a turquoise abyss
+Crack the Mold|F|1|uncommon|deal 4/6 all; surge 0 +1*landed||a clay mask splitting as water bursts through
+Deep Anchor|T|1|rare|surgecap 2/3; surge 2/3|burn|an anchor hanging in black depths over a faint light
+King Tide|F|3|rare|deal 14/19 all +4*surge; spend surge all||a crowned wave towering over a harbour
+Barnacle Punch|F|1|common|deal 7/10; ?guard: guard 3/4||a barnacled gauntlet punching forward
+Haul Away|F|1|common|deal 5/7 +2*surge||two hands hauling a rope that pulls a harpoon back
+Low Tide|S|1|common|guard 7/10; next guard 4/5||exposed ribs of wrecks on wet sand
+Rope Burn|F|0|common|deal 3/5; ?surge2: draw 1||a rope smoking as it runs through a fist
+Hull Down|S|0|common|guard 3/5; ?prevS: guard 2/3||a low ship hull barely above the horizon
+Night Shift|T|1|common|draw 1/2; surge 1||a pilot's silhouette with a square lantern on a dark pier
+Gaff|F|1|common|deal 5/8; blunt 2/3||a hooked gaff catching a claw
+Dead Reckoning|T|1|common|draw 2/3; ?surge3: spark 1||dividers walking over a blank chart
+Belay|S|1|uncommon|spend surge 1; guard 7/10 +5*spent||a rope locked in figure eights on a cleat
+Crosscurrent|F|1|uncommon|deal 7/10; ?prevS: surge 1||two currents crossing like blades
+Harbor Chain|S|2|uncommon|guard 11/15; next keepguard 8/12||a massive chain raised across a harbour mouth
+Grudge Line|F|1|uncommon|deal 5/8; ?mem_played: surge 2||a harpoon line drawn tight from a dark hand
+Tar Kettle|T|1|uncommon|surge 3/4; losehp 2||a kettle of tar boiling over a red fire
+Boarding Step|F|2|uncommon|deal 9/13; guard 7/10||an armoured boot landing on a ship's rail
+What the Rope Remembers|T|1|rare|power rope 3/4|burn|a rope whose strands end in tiny reaching hands
+Sister Ship|S|2|rare|guard 11/14 +3*surge; spend surge all; next surge 2||two identical ships, one only a reflection
+Cut the Line|F|2|rare|deal 24/32; burnhand 1||an axe cutting a taut rope, one end whipping free
+The Breakwater Stands|S|2|rare|power stands 10/15|burn|a stone breakwater splitting a giant wave
+Drag Net|F|2|common|deal 6/9 all; blunt 2/3 all||a heavy net closing on several claws
+Wash Overboard|F|1|uncommon|spend surge 1; deal 5/7 all +3*spent||barrels and figures swept off a tilted deck
+Both Sides of the Pier|S|1|uncommon|guard 4/6 +3*enemies||a pier with a wave rising on each side
+Patch the Hull|S|1|uncommon|guard 6/8; heal 3/5|burn|hands hammering a red patch on a hull
+Spare Line|T|0|common|recover 1; surge 0/1|burn|a neat coil of spare rope on a peg
+Slack Water|T|1|uncommon|hunger -1; draw 1/2|burn|a perfectly still sea with one sleeping gull
+Long Slack|F|1|common|deal 6/9; still surge 2||a harpoon across mirror-flat water
+Dead Calm|S|2|uncommon|guard 11/15; ?unfed: surge 2||a tiny boat on a flat green sea
+
+@ mirror
+Offcut|F|1|starter|deal 6/9 +3?combo||a crooked sliver of turquoise glass on its point
+Hand Glass|S|1|starter|guard 5/8 +4?combo||a round mirror throwing back one beam
+Bevel|F|1|starter|deal 5/8; facet 1||a glass knife with an eye in its reflection
+Silver Lining|S|1|starter|guard 6/9; facet 1||a cloud whose edge is cut mirror
+Pinlight|F|0|common|deal 3/5; ?play3: facet 1||a needle of light through a pinhole
+Side Door|T|1|common|draw 2/3; discard 1; facet 1||a small door open inside a tall mirror
+Other Hand|S|0|common|guard 2/4 +2?prevF||two mirrored hands, one catching a blade
+Hairline|F|1|common|deal 3/4 x2; ?landed2: facet 1||two hairline cracks racing across glass
+Split Decision|T|0|uncommon|spend facet 1; ?spent: spark 1; draw 1/2|burn|a face split down the middle looking both ways
+Gilt Edge|F|2|uncommon|deal 10/13 +3*facet||a gilded mirror frame swung like an axe
+Borrowed Face|S|1|uncommon|guard 5/8; ?fed: facet 2||a mask of someone else held before a face
+Glass Rain|F|1|uncommon|spend facet all; deal 3/5 all +2*spent||long shards of glass falling like rain
+Cut to Pieces|F|2|rare|spend facet all; deal 4/5 x1+spent||a whirl of glass knives in a ring
+Mercury|T|1|rare|regen facet 1 turns 2/3|burn|a silver droplet containing two profiles looking in opposite directions
+Chip|F|1|common|deal 4/6 +1*facet||a chisel knocking a chip from a pane
+Polish|S|1|common|guard 5/7; ?prevF: guard 4/5||a cloth sweeping light across a dark mirror
+Loupe|T|1|common|draw 1/2; facet 1||a jeweller's loupe magnifying a tiny island
+Splinter|F|0|common|deal 2/3 x2||two glass splinters flying
+Double Glazing|S|1|common|guard 4/6 +1*facet||two panes with a storm trapped between them
+Loose Pane|S|0|common|guard 3/5; next facet 1||a pane slipping from its frame
+Score the Glass|F|1|common|deal 4/6; make shard 1||a diamond cutter scoring a curved line
+Tall Order|F|2|common|deal 13/17; ?play3: facet 2||a towering mirror toppling forward
+Flattering Light|T|1|uncommon|facet 1/2; bank||warm light on a half-turned mirror
+Refraction|F|1|uncommon|deal 3/5 +2*plays cap10||a beam bending into three through a prism
+Hand Mirror|S|1|uncommon|guard 5/8; ?mem_played: facet 2||a hand mirror deflecting a red ray
+Seven Years|T|0|uncommon|facet 3/4; hunger 1|burn|a shattered round mirror with seven long cracks
+Silvering|S|2|uncommon|guard 8/11; facet 2||liquid silver poured over a pane
+Shear Plane|F|1|uncommon|spend facet 2; deal 5/8 +4*spent||a block of glass sliding apart on a clean diagonal
+Hall of Mirrors|T|2/1|rare|power hall 1|burn|an endless corridor of mirrors with one figure
+The King's Likeness|S|1|rare|power likeness 1/2|burn|an old king's portrait in a young man's mirror
+Guillotine Frame|F|3|rare|deal 14/18 +5*facet; spend facet all||a heavy glass pane dropping in a wooden frame
+Unsilvered|T|1|rare|power unsilvered 4/6|burn|a mirror peeling to clear glass with a storm behind
+Shrapnel|F|1|common|deal 4/6 all; ?combo: facet 1||an exploding goblet of glass
+Broken Window|F|2|uncommon|deal 4/6 all x2||a window bursting outward around a stone
+Panes in the Way|S|1|uncommon|guard 5/7; blunt 2/3 all||overlapping panes stopping several claws
+Re-lead|T|0|common|spend facet 2; heal 0 +2/3*spent|burn|lead strips joining broken coloured glass
+Commission|T|1|uncommon|draw 1/2; ?facet3: spark 2||a purse beside a covered mirror
+Return Policy|S|1|uncommon|recover 1; guard 4/7||a hand returning from inside a mirror with a card
+Unbroken Pane|S|1|common|guard 5/8; still next facet 2||one tall clear sheet of glass held by two hands
+Clean Edge|F|1|uncommon|deal 6/9 +4/5?unfed||a glass knife slicing a red ribbon
+
+@ gardener
+Thistle|F|1|starter|deal 6/8; briar 1/2||one huge spiky thistle head
+Leaf Litter|S|1|starter|guard 5/7; ?field: guard 2/3||leaves heaped like a sleeping animal
+Plant|F|1|starter|deal 5/7; briar 2||a trowel stabbing down, roots springing up
+Mulch|S|1|starter|guard 6/9; briar 1||a mound of dark leaves with one thorn shoot
+Graft|T|1|common|briar 3/5; draw 1||a hand joining two severed orange branches with a red filament
+Deadhead|F|1|common|deal 6/9; ?tbriar: draw 1||shears snipping a wilted orange flower
+Rake|F|1|common|deal 4/6 all; briar 1 all||an iron rake tearing three furrows
+Brush Fence|S|1|common|guard 4/6 +1*field cap6||a woven fence of thorn branches
+Cuttings|T|0|uncommon|briar 2/3 all|burn|green cuttings scattered from an open hand
+Reap|F|1|uncommon|spend briar all; deal 5/8 +3*spent||a wide shear blade closing through brambles
+Seed Vault|S|2|uncommon|guard 11/15; next briarall 2||a stone chest of glowing seeds
+Compost|T|1|uncommon|discard 1; briar 4/6; spark 1||warm steam rising from a heap of leaves and cards
+Hothouse|T|2|rare|hothouse 2/3|burn|a glowing iron greenhouse bursting with thorns
+Black Orchard|F|2|rare|deal 9/13 all; briardouble all||rows of black trees with burning fruit
+Thorn Switch|F|1|common|deal 4/5 x2; ?tbriar: briar 1/2||a thorned branch whipping twice
+Topsoil|S|1|common|guard 7/10; ?field: guard 3/4||layers of dark earth with a buried mask
+Pinch Out|F|0|common|deal 4/6 +2/3?tbriar||two fingers pinching off a bud
+Water Can|T|1|common|briar 3/4; next draw 2||a dented watering can pouring starlight
+Trellis|S|1|common|guard 7/10; next briarall 1||a trellis grid overtaken by vines
+Nettle|F|1|common|deal 8/11; briar 1/2||a tall nettle with barbed leaves
+Rake the Path|S|0|common|guard 4/6; briar 1||raked gravel curves around one weed
+Long Handle|F|2|common|deal 12/16; ?tbriar: briar 2/3||a long hoe swung overhead
+Kneel|S|1|uncommon|guard 9/12 +2*fedcount cap10||a kneeling mossy figure under falling petals
+Overgrowth|T|1|uncommon|briar 3/4 +1*fedcount cap6||vines swallowing a stone chair
+Harvest Supper|F|1|uncommon|spend briar 3; deal 6/9 +2*spent; guard 0 +2*spent||a table laid with thorns and orange fruit
+Cold Frame|S|2|uncommon|guard 10/14; nodecay 1||frosted glass over seedlings
+Leaf Mold|T|1|uncommon|burnhand 1; briar 5/7; draw 1||a skeleton leaf dissolving into soil
+Widow's Weeds|F|1|uncommon|deal 6/8; ?mem_played: briar 4/5||a black veil tangled with thorn flowers
+Perennial|T|2|rare|power perennial 1/2|burn|one orange flower growing from cracked snow
+The Unnamed Row|S|2|rare|power row 3/5|burn|a row of blank stones, each with one flower
+Bury Them Kindly|F|3|rare|deal 12/16 +2*tbriar||a spade and a bouquet crossed over a mound
+Take Root|S|1|rare|power root 1/2|burn|boots growing roots into stone
+Brambles Both Sides|T|1|common|briar 2/3 all; guard 2/3||a narrow path squeezed by brambles
+Scythe Row|F|2|uncommon|deal 7/10 all; ?field: guard 4/6||a scythe sweeping a row of tall stems
+Windfall|F|1|uncommon|deal 3/5 all +1*tbriar cap8||heavy fruit dropping in the wind
+Poultice|T|1|uncommon|spend briar 4/6; heal 0 +1*spent; draw 2|burn|a leaf bandage tied with red thread
+Deep Dig|T|1|uncommon|recover 1; briar 2/4||a hand reaching down a deep square hole
+Ask the Weeds|T|0|common|draw 1/2; ?field: spark 1|burn|an ear pressed to tall whispering weeds
+Fallow|T|1|common|briar 4/5; still briar 3 all||a bare field with one row left alone
+Let It Grow|S|1|uncommon|guard 5/8; ?unfed: nodecay 1||thorn vines climbing over resting shears
+
+@ astronomer
+Star Pin|F|1|starter|deal 4/7 +2?noon||a star-headed pin through night-blue cloth
+Night Shawl|S|1|starter|guard 4/7; ?dawn: guard 2/3||a shawl of small stars holding the shape of shoulders
+Ephemeris|T|1|starter|orbit 1; draw 2/3||a paper wheel of moons turning
+Moon Hook|F|1|starter|deal 6/9; ?dark: spark 1||a crescent moon used as a hook on a line
+Bend Light|S|1|common|guard 5/7; orbit 1||light rays curving around a cloaked figure
+Perihelion|F|1|common|deal 5/8 +5?noon||a comet grazing a blazing sun
+Sky Chart|T|0|common|draw 1/2; hold|burn|a rolled star map opening
+Night Watch|S|1|common|guard 6/9 +3?dark||a tower with one lit window under stars
+Transit|F|2|uncommon|deal 11/15; enter noon||a black disc crossing the sun
+Occultation|T|1|uncommon|enter dark; guard 5/8; draw 1||a hand covering the moon
+Two Bodies|F|1|uncommon|deal 4/6 x2; hold||two planets colliding edge to edge
+Horizon|S|0|uncommon|guard 3/5; ?dawn: spark 1|burn|a thin bright line between black sea and sky
+Red Shift|F|2|rare|deal 13/18; ?noon: deal 8 others||a star stretching into a red blade
+False Dawn|T|1|rare|spark 2/3; enter dawn|burn|a painted sun on a paper screen
+Meridian|F|1|common|deal 6/9; ?dawn: guard 3/4||a brass blade cutting the sky in two halves
+Evening Star|T|1|common|draw 1/2; ?dark: draw 1||one huge star over a small dark roof
+Low Orbit|S|0|common|guard 3/5; hold||a small moon circling a shoulder
+Falling Rule|F|1|common|deal 6/9; orbit 1||a drafting ruler falling like a spear
+Shutter the Dome|S|1|common|guard 6/8 +4?dawn||an observatory dome closing
+Tide Table|T|0|common|orbit 1; draw 1/2|burn|three moons pulling three waves
+Pencil Point|F|0|common|deal 3/4 +3/4?noon||a pencil tip piercing a star
+Cloak Fold|S|1|common|guard 5/8; ?dark: next draw 1||a starry cloak folding shut
+Eclipse|F|1|uncommon|deal 6/9; ?dark: enter noon||moon and sun locked together, a ring of fire
+Correction|T|0|uncommon|guard 2/4; enter dawn||an eraser rubbing out a planet's path
+Retrograde|S|1|uncommon|guard 7/10; back||a planet looping back on its own trail
+Parallax|F|1|uncommon|deal 5/7; ?mem_played: deal 5/7||one star seen from two eyes, two lines of sight
+Long Exposure|T|1|uncommon|next spark 2/3; hold; draw 1||star trails wheeling around a pole
+Small Hours|S|1|uncommon|guard 4/6 +2*darks cap8||a candle stub by a window full of night
+Fixed Star|T|1|rare|power fixed 3/5|burn|a nail hammered through a star
+Midnight Office|S|2/1|rare|power office 3|burn|a desk with papers floating under a black moon
+The Word for Tomorrow|T|1|rare|recall; memup 3/6; enter noon|burn|a mouth speaking a small rising sun
+Perigee|F|3|rare|deal 20/27 +10?noon||a giant moon looming over rooftops
+Meteor Shower|F|2|common|deal 5/7 all +3?noon; guard 3/4||meteors falling in parallel strokes
+Ring System|F|1|uncommon|deal 4/6 all; hold||a ringed planet slicing outward
+Constellation|S|1|uncommon|guard 4/6; blunt 2/3 all; ?dark: draw 1||stars linked into a shield shape
+Sleep In|S|2|uncommon|guard 9/12; ?dawn: heal 3/5|burn|a sleeper under a blanket of night with sun at the sill
+Erase|T|1|uncommon|burnhand 1; draw 2/3||a pencil eraser leaving a hole in the night sky
+Star Atlas|T|1/0|common|recover 1; orbit 1||a heavy open book of stars
+Patient Star|T|1|common|draw 1/2; still next spark 1||a gloved hand waiting by a telescope
+Star Trails|F|2|uncommon|deal 11/15 +5/6?unfed||star trails over an observatory roof
+
+@ puller
+Small Pliers|F|1|starter|deal 5/7 +2*hunger||small steel pliers gripping a tooth
+Bitten Apron|S|1|starter|guard 4/6; ?hungry: guard 3/4||a canvas apron with a bite out of the hem
+Extraction|F|1|starter|spend ivory 3; deal 5/8 +3*spent||iron forceps closing on a giant tooth
+Numb|S|1|starter|guard 7/10; ivory 2||a cold blue hand pressed to a masked cheek
+Probe|F|1|common|deal 6/9; ?hungry: draw 1||a thin hooked dental probe striking like a needle
+Bite Block|S|1|common|guard 5/8 +2*hunger||a wooden block jammed between huge fangs
+Loose Tooth|F|0|common|spend ivory 1; deal 3/5 +4*spent||a tooth on a thread being yanked by a slamming door
+Rinse|T|1|common|draw 1/2; ivory 2||a tin cup pouring a swirl of black water
+Gauze|S|0|common|guard 4/6; ?hungry: guard 2/3||a white strip of gauze unspooling
+Mallet|F|2|common|deal 13/17; blunt 2/3||a heavy wooden mallet coming down
+Filling|S|1|common|guard 5/7 +1*ivory cap8||molten gold poured into a cracked molar
+Open Wide|F|1|common|deal 5/7; ?tguard: ivory 2||a crowbar prying open a stone jaw
+Chart Notes|T|1|common|draw 1; next draw 1; ivory 1/2||a blank dental chart of arcs with a pencil
+Sweet Tooth|T|0|common|spark 1/2; hunger 1|burn|a boiled sweet glowing like a tiny sun between teeth
+Crown Work|S|2|common|guard 11/15; ivory 1||a small gold crown being set on a tooth
+Spare Molar|F|1|common|deal 4/6; make molar 1||an open tin full of old molars
+Chatter|F|1|common|deal 4/6 all +1*hunger||rows of wind-up jaws snapping in all directions
+Wisdom|T|1|uncommon|spend ivory 3; draw 1/2 +1*spent||an owl skull with a tooth in its beak
+Root Canal|F|2|uncommon|deal 10/13 +2*ivory||a spiral drill boring down through black roots
+Grinding|F|1|uncommon|deal 3/4 x2; ?hunger2: deal 3/4 x2||two millstones made of molars
+Laughing Gas|T|1|uncommon|blunt 3/4 all; draw 1||curling clouds pouring from a leather mask
+Second Opinion|T|0|uncommon|draw 2/3; hunger 1|burn|two masked heads leaning in from either side
+House Call|F|1|uncommon|deal 6/8; ?mem_played: ivory 2/3||a leather bag and forceps in a stormy doorway
+Retainer|S|1|uncommon|guard 6/9; next keepguard 6/8||wire wrapped neatly around a row of teeth
+Payment Plan|S|2|uncommon|guard 13/17; next ivory 2||teeth stacked like coins on a scale
+Sharp Practice|F|1|uncommon|spend ivory 2; deal 6/9 +4*spent||a fan of steel instruments thrown like knives
+Dentures|S|1|uncommon|spend ivory all; guard 6/8 +2*spent||a giant set of false teeth shut like a gate
+Biting Wind|F|2|uncommon|deal 7/10 all; ?hungry: blunt 2/3 all||a gust of wind with teeth in it
+Rows of Teeth|F|2|uncommon|spend ivory all; deal 4/6 all +2*spent||concentric rows of ivory teeth spinning outward
+Clove Oil|S|1|uncommon|heal 4/6; ivory 1|burn|a small brown bottle dripping gold
+Prevention|T|1|uncommon|hunger -1; ivory 2/3|burn|a hand pushing a tooth back into the sun
+Old Records|T|1|uncommon|recover 1; ivory 1/2||a drawer of plaster jaw casts
+Tooth for a Tooth|F|3|rare|deal 16/22 +6*hunger||two enormous teeth colliding
+Full Extraction|F|2|rare|spend ivory all; deal 8/11 +5*spent|burn|forceps pulling a tooth the size of a tower from the sun
+Anaesthetic|S|1|rare|guard 14/18; hunger 1||a dark tide rising over a sleeping face
+The Thirty-Third Tooth|T|1/0|rare|power thirty_third 1|burn|a mouth with one extra glowing tooth
+Ivory Tower|S|1|rare|power tower 2/3|burn|a tower built of stacked teeth
+The Sun's Own Dentist|T|1|rare|power dentist 2/3|burn|a tiny figure with forceps standing inside the sun's mouth
+Let Them Ache|F|1|common|deal 6/9; still ivory 3||a hand with resting dental pliers
+Clean Cloth|S|1|uncommon|guard 6/9; ?unfed: heal 2||a blue bottle and a folded cloth

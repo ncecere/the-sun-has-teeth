@@ -1,0 +1,307 @@
+{
+ "_note": "Overrides applied after the baseline tables are checked against the kit. Each line names its evidence.",
+ "enemies": {
+  "longshore_judge": {
+   "hp": 88,
+   "one": "F9 T1 / S9 F11 / F11 F9! / F9 F7",
+   "why": "Review round 1: one theft erased this whole turn, so feeding was the only answer worth finding. Review round 2 measurement (120 careful-bot voyages): cost the player no more HP than an ordinary fight. Round 5: measured with a careful bot that keeps its attacks. A single theft emptied these rows, so a lone enemy cost 0 to 3 HP."
+  },
+  "keel_eater": {
+   "hp": 92,
+   "one": "S8 F7 / F12 F8! / T2 F12 / F12 F10!",
+   "why": "Review round 1: one theft erased this whole turn, so feeding was the only answer worth finding. Round 5: measured with a careful bot that keeps its attacks. A single theft emptied these rows, so a lone enemy cost 0 to 3 HP."
+  },
+  "auctioneer": {
+   "hp": 80,
+   "one": "F8 T1 / F8 F8! / S8 F12 / F12 F9!",
+   "why": "Review round 1: one theft erased this whole turn, so feeding was the only answer worth finding. Second model review: late elites cost no more HP than early ones, and the last boss was easier than the third region's. Eased after measurement: 18% deaths. Eased: over 20% deaths for a careful bot in 240 voyages. Round 3 measurement: 20% over 15, eased. Round 5: measured with a careful bot that keeps its attacks. A single theft emptied these rows, so a lone enemy cost 0 to 3 HP."
+  },
+  "grandfather_winch": {
+   "hp": 84,
+   "one": "S9 F9 / F12 F8! / F12 F10! / T2 F13",
+   "why": "Review round 1: one theft erased this whole turn, so feeding was the only answer worth finding. Second model review: late elites cost no more HP than early ones, and the last boss was easier than the third region's. Round 4 measurement: 7 of 37, a little less body. Round 5: measured with a careful bot that keeps its attacks. A single theft emptied these rows, so a lone enemy cost 0 to 3 HP."
+  },
+  "the_city_that_swims": {
+   "hp": 138,
+   "two": "F12! F7 / S8 F13 / F19 F7! / F9 F10",
+   "why": "Review round 1: one theft erased this whole turn, so feeding was the only answer worth finding. Matched 240 after round 3: 18 of 91 lost here against 8 of 85 to the Dry Fleet, eased. Round 5: measured with a careful bot that keeps its attacks. A single theft emptied these rows, so a lone enemy cost 0 to 3 HP."
+  },
+  "the_dry_fleet": {
+   "hp": 132,
+   "two": "F7! F16 / F11 T3 / F12 F10!",
+   "why": "Review round 1: one theft erased this whole turn, so feeding was the only answer worth finding. Eased: over 20% deaths for a careful bot in 240 voyages. Round 3 review: after the hard blow a whole turn threatened nothing. Round 5: measured with a careful bot that keeps its attacks. A single theft emptied these rows, so a lone enemy cost 0 to 3 HP.",
+   "one": "S10 F9 / F9 F10 / T2 F12 / F14 F9"
+  },
+  "debt_collector": {
+   "hp": 122,
+   "two": "F11 F7 / S9 F12! / F12 F8! / F9 F10",
+   "why": "Review round 1: one theft erased this whole turn, so feeding was the only answer worth finding. Round 3 measurement: 29% deaths over 17 fights, eased. Round 3, second reviewer, 240 matched voyages: 6 of 22 lost to him, none of 24 to the Weather Seller. Matched 240 after round 3: 5 of 21, eased again. Round 5: measured with a careful bot that keeps its attacks. A single theft emptied these rows, so a lone enemy cost 0 to 3 HP."
+  },
+  "weather_seller": {
+   "hp": 130,
+   "two": "F16! S6 / T3 F15 / F13 F11! / F11 F9",
+   "why": "Review round 1: one theft erased this whole turn, so feeding was the only answer worth finding. Round 3, second reviewer, 240 matched voyages: none of 24 lost to her; the fog row of her second form asks for something now. Matched 240 after round 3: still nobody lost to her. Review round 4: none of 26 lost to her, and one reviewer beat her losing 3 HP.",
+   "one": "T1 F11 / S9 F10 / F17 / F8 F8!"
+  },
+  "glassblower": {
+   "hp": 116,
+   "one": "F18 S10 / F15 F13! / T3 F15 / F17 F13!",
+   "why": "Review round 1: one theft erased this whole turn, so feeding was the only answer worth finding. Review round 2 measurement (120 careful-bot voyages): cost the player no more HP than an ordinary fight. Second model review: late elites cost no more HP than early ones, and the last boss was easier than the third region's. Measured after the new habits: cost a careful bot next to nothing."
+  },
+  "granny_graft": {
+   "hp": 112,
+   "one": "T2 F16 / S10 F15 / F16 F8! / F13 F11!",
+   "why": "Review round 1: one theft erased this whole turn, so feeding was the only answer worth finding. Review round 2 measurement (120 careful-bot voyages): cost the player no more HP than an ordinary fight. Second model review: late elites cost no more HP than early ones, and the last boss was easier than the third region's. Eased: over 20% deaths for a careful bot in 240 voyages. Round 3, second reviewer, 240 matched voyages: 12 of 66 lost to her against 2 of 78 to the Glassblower, eased."
+  },
+  "postmistress": {
+   "hp": 114,
+   "one": "F14 T1 / S10 F13! / F11 F11! / F14 F11!",
+   "why": "Review round 1: one theft erased this whole turn, so feeding was the only answer worth finding. Second model review: late elites cost no more HP than early ones, and the last boss was easier than the third region's."
+  },
+  "drowned_librarian": {
+   "hp": 112,
+   "one": "T2 F15 / S11 F14 / F19 F10! / F14 F12!",
+   "why": "Review round 1: one theft erased this whole turn, so feeding was the only answer worth finding. Second model review: late elites cost no more HP than early ones, and the last boss was easier than the third region's. Review round 4: 6 HP and no deaths in 24. Round 5: too many of the careful bot died here, a little less body."
+  },
+  "the_bride_of_thorns": {
+   "hp": 171,
+   "one": "T2 F12 / F13 S12 / F19 F7! / S12 F14",
+   "two": "F11 F13! / T3 F15 / F22 F9! / F12 S9",
+   "why": "Review round 1: one theft erased this whole turn, so feeding was the only answer worth finding."
+  },
+  "the_glasshouse_wolf": {
+   "hp": 148,
+   "one": "F14 S8 / F10 F13 / S15 T3 / F13 F11!",
+   "why": "Review round 1: one theft erased this whole turn, so feeding was the only answer worth finding. HP: 19% deaths against 8% for the Bride."
+  },
+  "ink_tide": {
+   "hp": 136,
+   "one": "S13 F11 / F12 F10 / T3 F12 / F12 F10!",
+   "why": "Review round 1: one theft erased this whole turn, so feeding was the only answer worth finding. HP: 3 of 4 meetings lost in the first sample. Eased: over 20% deaths for a careful bot in 240 voyages. Round 3 review: 4 of 11 boss losses in its sample, eased. Review round 4: 23% deaths and 21 HP, the dearest boss of the second leg, eased. Measured after: 6 of 21, a little less body.",
+   "two": "F13 F10 / S14 F12 / F19 F7! / T3 F13"
+  },
+  "unsent_letter": {
+   "hp": 165,
+   "two": "F17 F8! / S12 F13 / T3 F14 / F13 F12!",
+   "why": "Review round 1: one theft erased this whole turn, so feeding was the only answer worth finding. Review round 2 measurement (120 careful-bot voyages): cost the player no more HP than an ordinary fight.",
+   "one": "F14 S9 / T2 F14 / F11 F12 / F13 F11!"
+  },
+  "ninefold_lion": {
+   "hp": 152,
+   "why": "Lookahead bot results. Review round 2 measurement (120 careful-bot voyages): cost the player no more HP than an ordinary fight. Second model review: late elites cost no more HP than early ones, and the last boss was easier than the third region's. Measured after the new habits: cost a careful bot next to nothing. Round 3, second reviewer, 240 matched voyages: its second row was a free turn, median cost 7 HP.",
+   "one": "F18 F15 / S13 F10 / F22 F13! / F20 S10"
+  },
+  "horizon_engine": {
+   "hp": 138,
+   "one": "S18 F15 / T3 F20 / F17 F16! / F18 F14!",
+   "why": "Review round 1: one theft erased this whole turn, so feeding was the only answer worth finding. Second model review: late elites cost no more HP than early ones, and the last boss was easier than the third region's. Measured after the new habits: cost a careful bot next to nothing."
+  },
+  "sleepless": {
+   "hp": 142,
+   "one": "F17 F11 / T2 F18 / S15 F15 / F16 F13!",
+   "why": "Review round 1: one theft erased this whole turn, so feeding was the only answer worth finding. Review round 2 measurement (120 careful-bot voyages): cost the player no more HP than an ordinary fight. Second model review: late elites cost no more HP than early ones, and the last boss was easier than the third region's. Review round 4: 31% of 13 lost here, eased."
+  },
+  "the_noon_regent": {
+   "hp": 186,
+   "why": "Round 4 measurement: a quarter of careful-bot fights lost here over 89, eased. Lookahead bot died here in 50% of meetings against 14% for the other region III bosses."
+  },
+  "the_last_shadow": {
+   "hp": 194,
+   "one": "T3 F14 / S14 F16 / F15 F12! / F14 F13!",
+   "why": "Review round 1: one theft erased this whole turn, so feeding was the only answer worth finding. Round 4 measurement: 24% of 104 fights lost, eased. Round 5: too many of the careful bot died here, a little less body."
+  },
+  "mother_of_tides": {
+   "hp": 208,
+   "one": "S14 F15 / T2 F17 / F13 F15 / F15 F13!",
+   "why": "Review round 1: one theft erased this whole turn, so feeding was the only answer worth finding. Review round 2 measurement (120 careful-bot voyages): cost the player no more HP than an ordinary fight. Eased: over 20% deaths for a careful bot in 240 voyages. Round 3 measurement: 40% deaths over 20 fights, eased.",
+   "two": "F18 S12 / F15 F15! / T3 F19 / F24 F10!"
+  },
+  "excavator": {
+   "hp": 152,
+   "one": "S16 F15 / F15 F11! / T3 F19 / F16 F15",
+   "why": "Review round 2 measurement (120 careful-bot voyages): cost the player no more HP than an ordinary fight. Second model review: late elites cost no more HP than early ones, and the last boss was easier than the third region's."
+  },
+  "knife_monger": {
+   "one": "F9 F8 / T2 F11 / F11 F9",
+   "why": "Review round 2 measurement (120 careful-bot voyages): cost the player no more HP than an ordinary fight. Measured after the new habits: cost a careful bot next to nothing. Review round 4: an ordinary fight here cost a careful player 0 or 1 HP, so the first region taught nothing about why to feed. Round 5: measured with a careful bot that keeps its attacks. A single theft emptied these rows, so a lone enemy cost 0 to 3 HP. Round 8: a little more on every row. Two in three opening fights had cost a careful bot nothing. Round 9: opening fights cost almost nothing, so a little more on the first turn.",
+   "hp": 49
+  },
+  "ink_bailiff": {
+   "one": "F10 T2 / S5 F12 / F10 F8 / T1 F13",
+   "why": "Review round 2 measurement (120 careful-bot voyages): cost the player no more HP than an ordinary fight. New habit: numbers set so that the habit comes up in most turns. Measured after the new habits: cost a careful bot next to nothing. Round 5: measured with a careful bot that keeps its attacks. A single theft emptied these rows, so a lone enemy cost 0 to 3 HP. Round 8: a little more on every row. Two in three opening fights had cost a careful bot nothing. Round 9: opening fights cost almost nothing, so a little more on the first turn.",
+   "hp": 53
+  },
+  "candle_thief": {
+   "one": "F14 T1 / F12 F12 / F13 F10",
+   "why": "Review round 2 measurement (120 careful-bot voyages): cost the player no more HP than an ordinary fight. New habit: numbers set so that the habit comes up in most turns. Measured after the new habits: cost a careful bot next to nothing. Round 9: its groups ended too many voyages, so a little less.",
+   "hp": 62
+  },
+  "fruit_thief": {
+   "one": "T3 F9 / F9 F9 / F13 F8",
+   "why": "Review round 2 measurement (120 careful-bot voyages): cost the player no more HP than an ordinary fight. Measured after the new habits: cost a careful bot next to nothing. Round 5: measured with a careful bot that keeps its attacks. A single theft emptied these rows, so a lone enemy cost 0 to 3 HP.",
+   "hp": 54
+  },
+  "moth_broker": {
+   "one": "T1 F12 / F10 F8 / F11 F8",
+   "why": "Review round 2 measurement (120 careful-bot voyages): cost the player no more HP than an ordinary fight. Measured after the new habits: cost a careful bot next to nothing. Round 5: measured with a careful bot that keeps its attacks. A single theft emptied these rows, so a lone enemy cost 0 to 3 HP. Round 8: a little more on every row. Two in three opening fights had cost a careful bot nothing. Round 9: opening fights cost almost nothing, so a little more on the first turn.",
+   "hp": 48
+  },
+  "kelp_hound": {
+   "one": "F10 F7 / F12 F6 / F14 F6",
+   "why": "Review round 2 measurement (120 careful-bot voyages): cost the player no more HP than an ordinary fight. Measured after the new habits: cost a careful bot next to nothing. Review round 4: an ordinary fight here cost a careful player 0 or 1 HP, so the first region taught nothing about why to feed. Round 5: measured with a careful bot that keeps its attacks. A single theft emptied these rows, so a lone enemy cost 0 to 3 HP. Round 8: a little more on every row. Two in three opening fights had cost a careful bot nothing. Round 9: opening fights cost almost nothing, so a little more on the first turn.",
+   "hp": 47
+  },
+  "net_widow": {
+   "one": "T1 F12 / F8 F8 / F11 F7",
+   "why": "Review round 2 measurement (120 careful-bot voyages): cost the player no more HP than an ordinary fight. Measured after the new habits: cost a careful bot next to nothing. Round 5: measured with a careful bot that keeps its attacks. A single theft emptied these rows, so a lone enemy cost 0 to 3 HP. Round 8: a little more on every row. Two in three opening fights had cost a careful bot nothing. Round 9: opening fights cost almost nothing, so a little more on the first turn.",
+   "hp": 45
+  },
+  "brass_mantis": {
+   "one": "F14 F12 / S8 F17 / F14 F11",
+   "why": "Review round 2 measurement (120 careful-bot voyages): cost the player no more HP than an ordinary fight. Measured after the new habits: cost a careful bot next to nothing.",
+   "hp": 70
+  },
+  "the_first_hunger": {
+   "hp": 270,
+   "two": "T3 F23 / F18 F16! / F26 F12! / S16 F22",
+   "why": "Second model review: late elites cost no more HP than early ones, and the last boss was easier than the third region's."
+  },
+  "barrel_saint": {
+   "one": "S8 F12 / F12 F7 / F9 F9",
+   "why": "New habit: numbers set so that the habit comes up in most turns. Measured after the new habits: cost a careful bot next to nothing. Review round 4: an ordinary fight here cost a careful player 0 or 1 HP, so the first region taught nothing about why to feed. Round 5: measured with a careful bot that keeps its attacks. A single theft emptied these rows, so a lone enemy cost 0 to 3 HP. Round 9: opening fights cost almost nothing, so a little more on the first turn.",
+   "hp": 56
+  },
+  "star_louse": {
+   "hp": 74,
+   "why": "New habit: numbers set so that the habit comes up in most turns."
+  },
+  "shard_stag": {
+   "one": "F13 S7 / F10 F12 / F11 F13",
+   "why": "New habit: numbers set so that the habit comes up in most turns. Measured after the new habits: cost a careful bot next to nothing. Round 5: measured with a careful bot that keeps its attacks. A single theft emptied these rows, so a lone enemy cost 0 to 3 HP.",
+   "hp": 58
+  },
+  "toll_gull": {
+   "hp": 47,
+   "one": "F11 S4 / F10 F7 / F13 F6",
+   "why": "Measured after the new habits: cost a careful bot next to nothing. Round 5: measured with a careful bot that keeps its attacks. A single theft emptied these rows, so a lone enemy cost 0 to 3 HP. Round 8: a little more on every row. Two in three opening fights had cost a careful bot nothing. Round 9: opening fights cost almost nothing, so a little more on the first turn."
+  },
+  "well_keeper": {
+   "hp": 74,
+   "one": "S10 F16 / F15 F9 / F12 F12",
+   "why": "Measured after the new habits: cost a careful bot next to nothing."
+  },
+  "bark_witch": {
+   "one": "T2 S9 / F13 F8 / F12 F8",
+   "why": "Measured after the new habits: cost a careful bot next to nothing. Round 5: measured with a careful bot that keeps its attacks. A single theft emptied these rows, so a lone enemy cost 0 to 3 HP."
+  },
+  "starved_comet": {
+   "hp": 58,
+   "one": "F15 T2 / F13 F10 / F12 F11",
+   "why": "Measured after the new habits: cost a careful bot next to nothing. Round 5: measured with a careful bot that keeps its attacks. A single theft emptied these rows, so a lone enemy cost 0 to 3 HP. Round 9: its groups ended too many voyages, so a little less."
+  },
+  "reed_ferryman": {
+   "one": "S10 F11 / F14 F6 / F15 F9",
+   "why": "Measured after the new habits: cost a careful bot next to nothing. Round 5: measured with a careful bot that keeps its attacks. A single theft emptied these rows, so a lone enemy cost 0 to 3 HP."
+  },
+  "upside_down_king": {
+   "hp": 204,
+   "why": "Eased: over 20% deaths for a careful bot in 240 voyages. Round 5: too many of the careful bot died here, a little less body."
+  },
+  "tithe_crab": {
+   "one": "F8 S4 / F5 F6 / F10 F6",
+   "why": "Review round 4: an ordinary fight here cost a careful player 0 or 1 HP, so the first region taught nothing about why to feed. Round 5: measured with a careful bot that keeps its attacks. A single theft emptied these rows, so a lone enemy cost 0 to 3 HP."
+  },
+  "salt_giant": {
+   "one": "S9 F8 / F13 F6 / F9 F9",
+   "why": "Review round 4: an ordinary fight here cost a careful player 0 or 1 HP, so the first region taught nothing about why to feed. Round 5: measured with a careful bot that keeps its attacks. A single theft emptied these rows, so a lone enemy cost 0 to 3 HP. Round 9: opening fights cost almost nothing, so a little more on the first turn.",
+   "hp": 56
+  },
+  "kite_eel": {
+   "one": "S6 F9 / F9 F6 / F8 F9",
+   "why": "Review round 4: an ordinary fight here cost a careful player 0 or 1 HP, so the first region taught nothing about why to feed. Round 5: measured with a careful bot that keeps its attacks. A single theft emptied these rows, so a lone enemy cost 0 to 3 HP. Round 9: opening fights cost almost nothing, so a little more on the first turn.",
+   "hp": 41
+  },
+  "stilt_walker": {
+   "one": "F9 F6 / S5 F11 / F8 F9",
+   "why": "Review round 4: an ordinary fight here cost a careful player 0 or 1 HP, so the first region taught nothing about why to feed. Round 5: measured with a careful bot that keeps its attacks. A single theft emptied these rows, so a lone enemy cost 0 to 3 HP. Round 9: opening fights cost almost nothing, so a little more on the first turn.",
+   "hp": 50
+  },
+  "splinter_ray": {
+   "hp": 44,
+   "one": "F7 F5 / F8 F6 / F10 F8",
+   "why": "Round 5: measured with a careful bot that keeps its attacks. A single theft emptied these rows, so a lone enemy cost 0 to 3 HP. Round 6: two small Fangs first, so one theft leaves a hit and the Shards get to matter. Round 8: a little more on every row. Two in three opening fights had cost a careful bot nothing. Round 9: opening fights cost almost nothing, so a little more on the first turn."
+  },
+  "glass_locust": {
+   "one": "F9 T1 / S7 F9 / F11 F7",
+   "why": "Round 7: the Shell is back. An earlier retune took it away, and the Husk has nothing to break without one."
+  },
+  "soot_moth": {
+   "one": "F8 S9 / F12 F6 / F10 F9",
+   "why": "Round 5: measured with a careful bot that keeps its attacks. A single theft emptied these rows, so a lone enemy cost 0 to 3 HP."
+  },
+  "pruner": {
+   "one": "F9 F7 / S10 F9 / F14 F9",
+   "why": "Round 5: measured with a careful bot that keeps its attacks. A single theft emptied these rows, so a lone enemy cost 0 to 3 HP."
+  },
+  "crane_knight": {
+   "hp": 58,
+   "one": "F11 S6 / F8 F9 / F13 F9",
+   "why": "Round 5: measured with a careful bot that keeps its attacks. A single theft emptied these rows, so a lone enemy cost 0 to 3 HP."
+  },
+  "envelope_bat": {
+   "hp": 48,
+   "one": "F8 T1 / F9 F8 / F12 F8",
+   "why": "Round 5: measured with a careful bot that keeps its attacks. A single theft emptied these rows, so a lone enemy cost 0 to 3 HP."
+  },
+  "wax_sentinel": {
+   "one": "S12 F8 / F14 F9 / F9 F10",
+   "why": "Round 5: measured with a careful bot that keeps its attacks. A single theft emptied these rows, so a lone enemy cost 0 to 3 HP."
+  },
+  "blot_toad": {
+   "hp": 55,
+   "one": "S8 F9 / F12 F8 / T2 F11",
+   "why": "Round 5: measured with a careful bot that keeps its attacks. A single theft emptied these rows, so a lone enemy cost 0 to 3 HP."
+  },
+  "quill_boar": {
+   "one": "F12 F6 / F8 F8 / S9 T2",
+   "why": "Round 5: measured with a careful bot that keeps its attacks. A single theft emptied these rows, so a lone enemy cost 0 to 3 HP. Round 9: its groups ended too many voyages, so a little less."
+  },
+  "gold_usher": {
+   "one": "S13 T2 / F14 F8 / F14 F9",
+   "why": "Round 5: measured with a careful bot that keeps its attacks. A single theft emptied these rows, so a lone enemy cost 0 to 3 HP. Round 9: its groups ended too many voyages, so a little less."
+  },
+  "dark_matron": {
+   "hp": 65,
+   "one": "T2 F13 / F14 F9 / F16 S8",
+   "why": "Round 5: measured with a careful bot that keeps its attacks. A single theft emptied these rows, so a lone enemy cost 0 to 3 HP."
+  },
+  "lens_bearer": {
+   "one": "S14 F8 / F15 F10 / F12 F14",
+   "why": "Round 5: measured with a careful bot that keeps its attacks. A single theft emptied these rows, so a lone enemy cost 0 to 3 HP. Round 7: a little less, both its pairs were the dearest in the region. Round 9: its groups ended too many voyages, so a little less.",
+   "hp": 66
+  },
+  "page_of_suns": {
+   "hp": 58,
+   "one": "F14 S10 / F14 T2 / F12 F10",
+   "why": "Round 5: measured with a careful bot that keeps its attacks. A single theft emptied these rows, so a lone enemy cost 0 to 3 HP. Round 9: its groups ended too many voyages, so a little less."
+  },
+  "coal_angel": {
+   "hp": 64,
+   "one": "T3 F11 / F16 S9 / F16 F10",
+   "why": "Round 5: measured with a careful bot that keeps its attacks. A single theft emptied these rows, so a lone enemy cost 0 to 3 HP."
+  },
+  "blind_cartographer": {
+   "one": "S12 F10 / F16 F10 / T2 F17",
+   "why": "Round 5: measured with a careful bot that keeps its attacks. A single theft emptied these rows, so a lone enemy cost 0 to 3 HP.",
+   "hp": 70
+  },
+  "moon_calf": {
+   "one": "S15 F8 / F17 F9 / F12 F12",
+   "why": "Round 5: measured with a careful bot that keeps its attacks. A single theft emptied these rows, so a lone enemy cost 0 to 3 HP. Round 9: its groups ended too many voyages, so a little less."
+  },
+  "lidless": {
+   "hp": 58,
+   "why": "Round 6: with the Well Keeper and the Star Louse it was the heaviest crowd in the game, 36 HP over 7 fights."
+  }
+ }
+}

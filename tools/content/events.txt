@@ -1,0 +1,317 @@
+# == id | name | regions or any | needs flag | visual
+# body text (35-80 words)
+# ? inspectable detail
+# * label | exact cost shown | requirement | effects | result text
+== net_of_names | Net of Names | salt,market | | a girl on a dry pier selling small glowing knots from a fishing net to a masked pilot
+A child sells the names caught in her father's net. Most are common ones, a bit chewed. She has laid yours out separately and priced it by the letter. "He only fishes at sunset," she says. "That's when people drop them." She looks at your mask, then at the price, then takes a letter off as a courtesy.
+? One knot in the net is tied the way your mother tied it. The girl says that one isn't for sale because it's still kicking.
+* Buy your name back | Pay 20 gold. Remove 1 starter card. | gold>=20 deck>7 | gold -20; remove starter; flag net 1 | She bites through the knot. Something you used to do by habit goes quiet.
+* Teach her a new name | Gain 1 Hunger. 40 gold waits at the next shop. | hunger<2 | hunger 1; flag shop_gold 40; flag net 1 | You give her a name nobody is using. She writes it on her wrist and tells you where she'll spend it.
+== net_mended | The Net, Mended | any | net | the same girl, older, wading in ink water holding a mended net with one bright fish-shaped knot
+The girl from the pier is here ahead of you, a full year taller. It has been nine days. "Father's names ran out, so I've been fishing on my own." The net is mended with red thread. In it is one very large name, thrashing. "It says it's the sun's," she says. "I think it's lying."
+? The thrashing name goes still when you say Orrin's sister's name out loud. Then it starts again.
+* Help her land it | Lose 6 HP. Choose 1 of 2 relics. | hp>6 | hurt 6; relic 2 | It takes both of you. What's left on the boards afterwards is only a thing, but it's a good thing.
+* Buy her lunch | Pay 15 gold. Upgrade 1 card. | gold>=15 | gold -15; upgrade any | She talks with her mouth full about knots. You learn one.
+== low_water | Low Water | salt,marsh | | a stone staircase descending from the sea floor into a warm lit kitchen with two plates on the table
+A staircase that used to lead into the sea now leads to your old kitchen. Two plates are warm. The second chair is pulled out at an angle, the way someone leaves a chair when they mean to come straight back. The tap still drips on the count of four. Nobody has forgotten to pay the bill for the lamp.
+? There are two sets of teeth marks in the bread. One is yours.
+* Sit and eat | Heal 12. | | heal 12; flag kitchen 1 | It tastes of too much pepper. You had forgotten that was somebody's fault.
+* Wrap the meal for later | Heal 20 after your next elite victory. | | flag elite_heal 20; flag kitchen 1 | You take both plates' worth. It feels rude to leave the other one.
+== second_plate | The Second Plate | any | kitchen | a lone figure at a small table in the open road with one empty chair and a steaming plate
+There is a table in the middle of the road with your kitchen's tablecloth on it. One plate, still warm. One chair, pulled out at the same angle. Whoever sat here has just gone. They have left you the bigger half and a folded napkin with nothing written on it, which is how they always apologized.
+? The napkin smells of tar and pepper. You could follow the footprints. They go straight down.
+* Eat what they left | Raise maximum HP by 5. Heal 5. | | maxhp 5 | You wash the plate. There's nowhere to put it, so you leave it in the sun.
+* Leave it for them | Clear all Hunger. | | cool | You turn the plate over so it keeps warm. For an hour or so, the sky looks full.
+== wrong_funeral | The Wrong Funeral | salt,market,under | | mourners around a small boat where the dead man sits upright looking expectant
+The body in the boat sits up and asks whether you're going to say anything nice. The mourners look at their shoes. Nobody can remember who he was, including him, and the tide is due in a quarter of an hour. "I'd settle for accurate," he says. "I'd settle for tall."
+? His hands are stained with varnish. You could tell him he made chairs. It might even be true.
+* Tell him the truth | Lose 5 HP, never the last one. Choose 1 of 2 relics. | hp>1 | hurt 5; relic 2; flag funeral 1 | It takes some time and it isn't flattering. He thanks you and gives you what was in his pockets.
+* Pay for a better speech | Pay 15 gold. Upgrade 1 Shell. | gold>=15 | gold -15; upgrade S; flag funeral 1 | The hired speaker is very good. You find yourself standing up straighter.
+== chair_maker | The Chair Maker | any | funeral | a cheerful pale carpenter building chairs out of boat planks by the roadside
+"I did make chairs," says the dead man, delighted. He has set up by the road with a plane and half a boat. There are eleven chairs in a row, all facing west. "It came back to me when I stopped being buried. Sit, sit. You were right about nearly everything except the tall."
+? The twelfth chair is small. He says he hasn't worked out who it's for, and stops smiling for a moment.
+* Rest in the best one | Heal 15. | | heal 15 | It fits you exactly. You decide not to ask how he measured.
+* Order one to carry | Pay 30 gold. Choose 1 of 2 relics. | gold>=30 | gold -30; relic 2 | It folds into something much smaller than a chair, and a good deal stranger.
+== pilot_wanted | Pilot Wanted | salt,market | | a lighthouse walking on narrow white legs with a green-faced keeper leaning out
+A lighthouse walks out to meet you on narrow white legs. Its keeper is seasick. "It got tired of waiting for ships," he says through the window, holding the frame with both hands. "I need someone who can read a coast. There's something in the shallows ahead and it has already eaten one of the legs."
+? The lamp follows your face while you talk. It seems to be hoping for a compliment.
+* Guide it through | Fight {foe}. Then draft with an uncommon or better guaranteed. | | fight normal uncommon | You take the rail and point. The thing in the shallows stands up.
+* Point the way | Gain 12 gold. | | gold 12 | It bows, which costs the keeper his breakfast.
+== orchard_debt | Orchard Debt | orchard,marsh | | a glass fruit on a black tree showing a tiny childhood scene inside, a hand hovering
+The fruit remembers your childhood with suspicious accuracy. It has the right dog. It has the wallpaper. It has the afternoon you told your brother there was nothing in the well. "We've been keeping this for you," say the branches, all together, like a shop. "There's a small charge for storage. Or we could just call it even."
+? If you turn the fruit to the light there is a second child in the picture. You don't have a name for them.
+* Sell it back to them | Gain 45 gold. Draw 1 less at the start of your next fight. | | gold 45; flag open_draw -1; flag orchard 1 | You couldn't say now what color the wallpaper was. The gold is very good.
+* Pay the storage | Clear all Hunger. | | cool; flag orchard 1 | You hold it until it goes dark. Above you, something swallows and is content.
+== orchard_interest | Interest | any | orchard | a tree walking on its roots carrying a ledger, branches heavy with small glass fruit
+One of the trees has followed you. It stands a polite distance back with its roots gathered up like skirts. "There was a remainder," it says. In its lowest branch hangs one small fruit with one small afternoon in it. The dog is in this one too. He is looking straight at you, and he is very pleased.
+? The dog's collar has a tag. You can nearly read it.
+* Take the afternoon | Upgrade 2 cards. Gain 1 Hunger. | hunger<2 | upgrade any; upgrade any; hunger 1 | You run and he runs. When it's over you're faster than you were.
+* Let it keep him | Gain 30 gold. | | gold 30 | "He'll be watered," says the tree, and means it kindly.
+== borrowed_face | The Borrowed Face | orchard,market,noon | | a shopkeeper practising a smile in a wall of mirrors, wearing the visitor's mask shape
+A shopkeeper is practicing your smile in the glass. He has the left side perfectly. "Don't mind me. I had a face for this job but a gentleman wanted it back." He turns his head to check the profile. "I could trade you something. You've got a way of doing things that I think would suit me."
+? His own reflection isn't moving. It is watching you and shaking its head very slightly.
+* Trade him a habit | Swap a card you added for 1 of 3 others of the same rarity. | nonstarter | swap | He puts it on at once. It does suit him. You try on the replacement in the street.
+* Sell him the smile | Take 25 gold off your next shop card. | | flag shop_off 25 | "I'll tell them you sent me," he says, in your voice.
+== sundial_for_two | Sundial for Two | orchard,noon,under | | a traveller at a sundial casting two shadows, one raising its hand first
+A second shadow stands alongside yours. It moves first. You raise a hand and find that it already has. When you step off the dial it stays a moment longer, looking back the way you came, as though it has just remembered the stove. It points at your pack, and then at the road ahead.
+? The dial has no numbers. Somebody has scratched them out and written nothing in their place, thirteen times.
+* Let it copy you | Pay 60 gold. Duplicate 1 card. | gold>=60 | gold -60; dup | It does your best trick beside you, half a breath early. Then there are two of it.
+* Ask what it has seen | See the next boss's moves. Start your next fight with 6 Guard. | | reveal; flag open_guard 6 | It acts the whole thing out for you against a wall. It is a surprisingly good mime.
+== postmarked_tomorrow | Postmarked Tomorrow | any | | a sealed envelope pinned to a post by a harpoon, sun-red wax, long evening shadows
+Your own handwriting asks you never to open this envelope. The postmark is tomorrow's. It is thick, a little damp, and it has been nailed to a post at exactly your height with exactly the sort of knot you'd use. On the back, smaller, in a hurry, it says "I mean it this time."
+? Held to the light, it looks like four pages. The last one is mostly crossing out.
+* Open it | Upgrade 1 card. | | upgrade any | The first three pages are instructions. They're good ones. The last page is an apology for something you haven't done.
+* Keep it sealed | Deliver it at the next region for a relic. | | flag letter 1 | You put it in the inside pocket. All evening it's warmer than you are.
+== cartwright | The Last Cart to Anywhere | market,salt | | a cart pulled by an enormous patient snail, piled with crates and lanterns
+A cart goes by at the speed of the snail pulling it, which gives everyone time to talk. The driver is hauling crates marked NOWHERE to a place she can't recall. "It pays by the crate, not the arrival," she says. "Hop up if you like. We'll be passing that rock until Thursday."
+? One crate is knocking, politely, in fours. She says that's normal for that one.
+* Help her unload | Gain 25 gold. Lose 4 HP. | hp>4 | gold 25; hurt 4 | They weigh far more than nothing should.
+* Ride along and mend gear | Upgrade 1 Fang. Gain 1 Hunger. | hunger<2 | upgrade F; hunger 1 | The snail doesn't mind the sparks. The sky gets noticeably closer.
+== tooth_fair | The Tooth Fair | market | | a carnival stall with giant papier-mache teeth and a hammer game, crowds in masks
+A stall has been set up under a painted sun with a hinged jaw. Knock out a tooth, win a prize. The man running it has no teeth of his own and takes your coin with great tenderness. "Everyone thinks it's strength," he says. "It's where you stand." Behind him the painted sun is sweating real paint.
+? The hammer's handle has worn to the shape of a much smaller hand.
+* Take a swing | Pay 25 gold. Choose 1 of 2 relics. | gold>=25 | gold -25; relic 2 | You stand where he looks, not where he points. The jaw drops open and stays that way.
+* Put a tooth back | Reduce Hunger by 1. | hunger>0 | hunger -1 | You press it into the painted gum. The man closes his hand over yours for a second and says nothing.
+== kite_school | Kite School | market | | adults on a rooftop learning to fly enormous red kites, one dangling mid-air
+Eight adults stand on a roof holding eight strings. The instructor is dangling from the ninth. "Lesson one," she calls down, "is letting go. Nobody has passed lesson one." There's a spare harness by the ladder. From up there you could see the whole region, and whatever is sitting at the end of it.
+? The strings run up into cloud. Two of them have nothing on the end and are still pulling.
+* Go up and look | See the next boss's moves. Draw 1 more at the start of your next fight. | | reveal; flag open_draw 1 | It's bigger than you hoped and slower than you feared.
+* Cut a tangled kite free | Remove 1 card. | deck>7 | remove any | It leaves with something of yours in its tail. You watch until you can't.
+== debtors_choir | The Quiet Choir | market,noon | | rows of singers with mouths open and no sound, a conductor with a baton of bone
+Thirty people stand in rows with their mouths open. Nothing comes out. The conductor keeps time with a fish bone and tears in his eyes. "They sold the tune last winter," he whispers. "They're only rehearsing where it was." There's a gap in the back row, about your width.
+? If you stand in the gap you can feel the note in the floorboards.
+* Stand in the gap | Heal 10. Your next fight starts with 6 Guard. | | heal 10; flag open_guard 6 | You open your mouth too. For a moment you all know exactly how it went.
+* Pass the hat for them | Pay 10 gold. Draft with an uncommon or better guaranteed. | gold>=10 | gold -10; draft uncommon | A woman in the front row presses something into your hand instead of thanks.
+== salt_letters | Written in Salt | salt | | giant handwriting-like wave lines raked across a white salt flat, a tiny person with a broom
+A man with a broom is sweeping the salt flat into sentences nobody can read from the ground. "They're for the sun," he says. "It reads everything. It just doesn't always finish." He has been working on the same line for eleven years. He offers you the broom while he rubs his back.
+? From the wreck nearby you can see the shape of it. It isn't a sentence. It's a face.
+* Sweep a line of your own | Clear all Hunger. Lose 15 gold or all you have. | | cool; gold -15 | The coins fall out of your pocket while you work. It seemed the right punctuation.
+* Collect the good salt | Upgrade 1 Shell. | | upgrade S | He pretends not to notice you taking the full stops.
+== whale_dentist | The Whale's Dentist | salt | | a tiny dentist on a ladder inside a colossal whale skeleton jaw
+There's a ladder against the whale's jaw and a woman at the top with a lamp and a small mirror. "It's been dead a hundred years, but it still has an appointment," she says. She has the calm of a person who is owed a great deal of money. "Hold the lamp, would you? Higher. No. Its left."
+? One of the back teeth has been replaced, neatly, with a piece of the sun.
+* Hold the lamp | Heal 8. Upgrade 1 card. Gain 1 Hunger. | hunger<2 | heal 8; upgrade any; hunger 1 | She finds the bad one. When it comes out, the sky winces.
+* Ask to be seen | Pay 20 gold. Raise maximum HP by 6. | gold>=20 | gold -20; maxhp 6 | "When did you last floss?" she asks. You find you can't lie to her.
+== crab_court | Small Claims | salt | | a ring of small crabs in judge wigs around a single coin on a rock
+Nine crabs in tiny wigs have found you guilty. Of what isn't clear, as the clerk has eaten the paperwork. They are prepared to consider a fine, or an apology, or a rematch with their champion. The public gallery is mostly barnacles, and they've already made up their minds.
+? The coin in evidence is yours. You can see the tooth mark from here.
+* Demand a rematch | Fight {foe}. Then choose 1 of 2 relics. | | fight normal relic | Their champion stands up. It has been behind you for some time. The gallery goes wild, slowly.
+* Pay the fine | Pay 10 gold. Remove 1 starter card. | gold>=10 deck>7 | gold -10; remove starter | They stamp your hand with a claw. You're a reformed character.
+== glass_wedding | Glass Wedding | orchard | | two transparent glass figures holding hands beneath a thorn arch, one cracked
+Two people made of glass are getting married under the thorn arch. They have been very careful for a very long time. The guests are packed in straw. "We need a witness who can clap," says the groom, and everyone breathes in at once. The bride has a crack starting at one wrist and is hiding it behind the flowers.
+? She sees you notice. She puts one finger where her lips would be.
+* Mend the crack | Pay 20 gold. Upgrade 2 cards. | gold>=20 | gold -20; upgrade any; upgrade any | You fill it with gold. She holds it up to the light for him, and he laughs with his whole chest.
+* Clap as softly as you can | Heal 14. | | heal 14 | You do it with two fingers. Nobody shatters. It's the best wedding you've been to.
+== wrong_apple | The Life You Didn't | orchard | | a figure pressed against a huge glass fruit seeing another version of themselves living happily inside
+In this one you stayed. You can see yourself through the skin of the fruit, older and rounder, arguing happily about a roof. There are children, or someone's children. The you inside looks up, squints, and comes over to the glass with a hand shading their eyes. They look at your pack. They look at the harpoon-shaped hole in your evening.
+? They are mouthing something. It might be "was it worth it" and it might be "do you want soup."
+* Trade one memory across | Swap a card you added for 1 of 3 others of the same rarity. | nonstarter | swap | You each get the better of the deal, somehow.
+* Wish them well | Raise maximum HP by 4. Heal 4. | | maxhp 4 | They wave until the leaves close. You feel heavier in a way you can use.
+== pruning_day | Pruning Day | orchard | | a ladder against a thorn tree with severed branches crawling away, giant shears
+The gardeners here don't cut dead wood. They cut the branches that are doing best. "Otherwise it gets ideas," says the oldest, handing you the shears. Below the ladder, the trimmings are dragging themselves toward the gate in a determined sort of way. One has nearly made it.
+? The oldest gardener has a graft at the wrist. The hand is younger than the arm.
+* Cut something that's working | Remove 1 card you added. Choose 1 of 2 relics. | nonstarter deck>7 | remove nonstarter; relic 2 | It hurts exactly as much as it should. Something else grows in at once.
+* Open the gate | Gain 20 gold. | | gold 20 | The branch goes through without looking back. Somebody had a bet on it, and splits it with you.
+== paper_ferry | The Paper Ferry | marsh | | a large folded paper boat crossing black ink water with a lantern, passengers sitting very still
+The ferry is folded from a single letter, and it will hold as long as nobody reads it. The passengers all look at the ceiling. The water underneath is ink and it's coming up through the creases, one word at a time. "First crossing?" whispers the woman beside you. "Don't look down. It's addressed to somebody."
+? You looked. It begins, "I waited until the lamp went out."
+* Read it aloud | Lose 7 HP. Upgrade 2 cards. | hp>7 | hurt 7; upgrade any; upgrade any | You get as far as the signature before the bottom goes. You swim the rest, knowing something.
+* Look at the ceiling | Heal 8. Gain 10 gold. | | heal 8; gold 10 | You arrive dry. Everybody tips the boat.
+== dead_letters | Dead Letter Office | marsh | | a tiny office of pigeonholes standing in reeds with a mountain of envelopes behind it
+The clerk has nine hundred letters and no addresses. She has been delivering them by smell. "This one's a proposal. This one's a recipe. This one," she says, holding it away from herself, "is from the sun. It only knows eleven words, and it's used them all on you." She'd like it gone.
+? The envelope is scorched at one corner, as if someone very large had licked it.
+* Read the sun's letter | Gain 1 Hunger. Choose 1 of 2 relics. | hunger<2 | hunger 1; relic 2; flag sunletter 1 | It says: LAMP. BROTHER. SALT. DON'T. DON'T. SALT. And then your name, spelled right.
+* Sort until dusk | Gain 28 gold. | | gold 28; flag sunletter 1 | She pays by the sack. Your hands smell of other people's apologies for a week.
+== sun_reply | A Reply | any | sunletter | a figure writing on an enormous blank page on the ground with a harpoon dipped in ink, sun listening above
+You have been composing an answer in your head since the marsh. It turns out there's a page big enough, pegged out flat on the ground, and a pot of ink with your thumbprint already on the lid. The sky has gone very quiet. It isn't hungry. It's waiting for the post.
+? The page has been used before. Pressed into it, under the blankness, is a child's drawing of an island.
+* Write what you remember | Clear all Hunger. Remove 1 card. | deck>7 | cool; remove any | You give it a kitchen, and a rope, and a wrong note in a song. It reads for a long time.
+* Write "who was it?" | Raise maximum HP by 7. Heal 7. Gain 1 Hunger. | hunger<2 | maxhp 7; hunger 1 | One word comes back, in light, across the whole page. YOU. Then, smaller: ALL.
+== ink_bath | The Ink Bath | marsh | | a stone bathtub of glossy black ink in reeds with steam and an attendant heron holding a towel
+A heron with a towel over one wing stands beside a bath of warm ink. The sign has been written over so many times that it's solid black. Bathers come out clean, says the heron, though not always as themselves. It checks the temperature with its beak and looks at you without any judgment at all.
+? There are clothes on the hooks. Some of them have been there since fashions were different.
+* Get in | Remove 2 starter cards. Lose 8 HP. | hp>8 deck>8 | hurt 8; remove starter; remove starter | You go under with your eyes shut. When you come up there's less of you, and it's all useful.
+* Just the hands | Upgrade 1 Star. | | upgrade T | The ink finds the lines of your palm and corrects one of them.
+== noon_queue | The Queue | noon | | an endless line of patient courtiers under blazing sun leading to a tiny closed door
+The queue goes twice around the palace. Nobody is certain what it's for, but it's moving, and leaving now would be a waste. A man sells the place in front of him, then moves in front of that. "It was eleven hundred when my father stood here," he says. "So. Progress." The door at the end is about the size of a cat.
+? The first person in the queue is asleep. She has been first for some time.
+* Buy a better place | Pay 40 gold. Choose 1 of 2 relics. | gold>=40 | gold -40; relic 2 | The door opens. A small hand passes something out, and it closes again.
+* Sell your place | Gain 35 gold. Lose 5 HP. | hp>5 | gold 35; hurt 5 | You stand in the full sun until you find a buyer.
+== shadow_tailor | The Shadow Tailor | noon,under | | a tailor on his knees pinning and hemming a client's long shadow with chalk and scissors
+"You're wearing it far too long," says the tailor, on his knees behind you with a mouth full of pins. "Nobody at court has them past the ankle." His scraps basket is full of offcuts, and some are still doing what their owners were doing. He measures your shadow at the neck, and his face changes. "Who did this one? There's another inside it."
+? The one inside is about the height of a twelve-year-old.
+* Have it taken in | Pay 30 gold. Remove 1 card. | gold>=30 deck>7 | gold -30; remove any | He's quick. You feel the scissors in places you don't have.
+* Have it let out | Raise maximum HP by 5. Heal 5. | | maxhp 5 | Two shadows walk out behind you. They seem to be getting on.
+== king_reflection | The Sitting | noon | | a painter with an easel facing an empty throne while an old king looks out of a mirror
+The painter has set up in front of an empty throne. The king is in the mirror behind it, very old, holding still. "He won't sit for me in person," she says. "He says he looks well enough out here." The king moves his eyes toward you. He'd like you to know that he'd have come down to the water himself, if there'd been stairs.
+? On the back of the canvas is a list of everyone who used to live here. It is one name, crossed out.
+* Finish the portrait | Upgrade 2 cards. Lose 6 HP. | hp>6 | hurt 6; upgrade any; upgrade any | You put in the hands. The king looks down at them for the first time in years.
+* Cover the mirror | Reduce Hunger by 1. Gain 20 gold. | | hunger -1; gold 20 | He shuts his eyes before the cloth comes down. The painter pays you out of her own pocket.
+== star_repair | Star Repair | noon,under | | a workbench where a technician solders a fallen star with a tiny lamp, more stars in a bucket
+There's a bucket of stars by the workbench, all of them out. The woman at the bench has one open and is blowing dust from it. "They don't burn out. They just stop being looked at." She holds up a loose part the size of a grain of rice. "Do you want to do one? You're not doing anything with your hands."
+? One star in the bucket is warm. When you touch it, somewhere, a dog starts barking.
+* Mend one | Upgrade 1 Star. Draw 1 more at the start of your next fight. | | upgrade T; flag open_draw 1 | You get it lit on the ninth try. She lets you choose where it goes.
+* Buy the warm one | Pay 45 gold. Choose 1 of 3 relics. | gold>=45 | gold -45; relic 3 | It fits in a pocket. It won't stop humming.
+== ceiling_town | The Town on the Ceiling | under | | two people shaking hands across the gap between a floor and an upside-down street
+Down here the town hangs from the roof, and everyone in it thinks you're the one who is upside down. A baker reaches up, or down, with a loaf. "Mind the drop," he says kindly. "Newcomers always look at their feet." His flour is falling upward into your eyes. Several people are out on their steps to watch you not fall.
+? Their moon is a lamp with a paper shade. They're saving up for a second one.
+* Eat with them | Heal 16. | | heal 16 | You learn to chew against gravity. They learn your name and get it nearly right.
+* Trade them some real sky | Gain 1 Hunger. Gain 50 gold. | hunger<2 | hunger 1; gold 50 | You describe a sunset. They pay by the color.
+== candle_census | The Candle Census | under | | an official with a clipboard counting thousands of candles on a black stairway
+An official is counting candles. There's one for everybody anyone still thinks about, and the total has to be in by morning. "Four hundred and six," she says, and one goes out. "Four hundred and five." She has the voice of someone who started with a larger number. She asks if you'd mind holding the end of the tape.
+? There's a candle here with your name. It's short, but it's a good steady flame. Someone is keeping it.
+* Light one for someone | Lose 10 maximum HP. Choose 1 of 3 relics. | | maxhp -10; relic 3 | You don't say who. The official writes it down anyway, and her handwriting gets better.
+* Hold the tape | Upgrade 1 card. Heal 5. | | upgrade any; heal 5 | You finish at dawn, or what they use for it. She rounds up.
+== well_wish | Something in the Well | under,orchard | | a stone well with a giant pale eye looking up from the bottom and a rope descending
+You told your brother there was nothing in the well. There's a rope going down it now, and it's taut. When you lean over, somebody at the bottom leans too. They are holding a lamp. They look as if they have been about to say something for thirty years, and have only just got the wording right.
+? The rope is tied off with your knot. You were eight.
+* Pull | Lose 9 HP. Choose 1 of 3 relics. | hp>9 | hurt 9; relic 3 | It's heavy, and then it isn't. In the bucket are all the things you threw in to hear them land.
+* Call down that you're sorry | Clear all Hunger. | | cool | A pause. Then the rope is tugged, twice, which always meant all right.
+== lost_property | Lost Property | any | | a counter with shelves of odd lost items, a hermit-crab clerk holding up two umbrellas
+Everything the sun drops ends up on these shelves. Half a lullaby. The word for the day after tomorrow. A left glove, a left glove, a left glove. The clerk has a form. "Describe the item," he says, "and how long you've been without it." You open your mouth, and find that the difficult part is the item.
+? Behind the counter is a crate marked ISLAND. He says it's only the box.
+* Claim something | Draft with an uncommon or better guaranteed. | | draft uncommon | "Yes, that's yours," he says, before you've finished. "It's been asking."
+* Hand something in | Remove 1 card. Gain 10 gold. | deck>7 | remove any; gold 10 | He gives you a ticket. You both know you won't be back for it.
+== rain_seller | Bottled Weather | market,marsh | | a pushcart with glass bottles each containing a tiny storm, a customer drinking lightning
+The bottles are labeled by hand. Drizzle, Thursday. Fog, best quality. One has only a question mark, and the cork is tied down with wire. "That one's off the island," says the seller. "Same as the rest of us, I expect. You can have it cheap. It bit my husband."
+? You put your ear to the glass. Rain on a slate roof. Someone calling people in.
+* Uncork the island's weather | Lose 6 HP. Upgrade 1 card. Heal 10 after your next elite victory. | hp>6 | hurt 6; upgrade any; flag elite_heal 10 | It rains on you alone, all afternoon, and you don't move.
+* Buy the drizzle | Pay 12 gold. Heal 12. | gold>=12 | gold -12; heal 12 | It's exactly as advertised.
+== two_captains | Two Captains | salt,market | | two identical old captains arguing nose to nose on the deck of a grounded ship
+Two captains of the same ship are arguing about which of them is the echo. They have the same coat, the same cough and the same scar on different sides. The crew has gone home. "You," they say together, "have an honest mask. Settle it." Each of them slides a purse toward you behind the other's back.
+? Neither of them casts a shadow. The ship does, and it has only one figure on deck.
+* Choose the left one | Gain 30 gold. Gain 1 Hunger. | hunger<2 | gold 30; hunger 1; flag captains 1 | The other nods, relieved, and goes out like a lamp. The one who's left doesn't look glad.
+* Choose neither | Draft with an uncommon or better guaranteed. | | draft uncommon; flag captains 1 | "He's right," they say. They both sit down on the hatch. One of them starts to laugh, and then you can't tell which.
+== captain_alone | The Echo | any | captains | a single old captain steering a ship's wheel mounted in dry ground, a second coat hung beside him
+There's a ship's wheel planted in the road, and one captain steering it. A second coat hangs on a peg at his side, buttoned up as though someone was in it. "I've worked it out," he says. "It was me. I was the echo. It's all right. You'd be surprised how much there is to do." He asks if you need taking anywhere.
+? When he coughs, the coat coughs too, a moment later, out of politeness.
+* Take a turn at the wheel | Upgrade 1 card. Heal 8. | | upgrade any; heal 8 | He corrects your grip twice. The road does seem to go by faster.
+* Bring him the news from port | Gain 25 gold. | | gold 25 | None of it is recent. He's thrilled with all of it.
+== gull_parliament | The Gull Parliament | salt,market | | rows of gulls on benches around one gull standing on a fish box giving a speech
+The gulls have formed a government. It has one policy, and the policy is your lunch. The Speaker is a very old gull with one leg and a voice like a hinge. "The honorable member," it says, meaning you, "will hand over the sandwich or give reasons." Forty heads turn on forty necks.
+? The opposition benches are empty except for a pigeon who looks as though he regrets it.
+* Give reasons | Fight {foe}. Then gain 35 gold. | | fight normal gold35 | Debate is closed. The door is opened by something that isn't a gull.
+* Hand over the sandwich | Lose 3 HP. Upgrade 1 Fang. | hp>3 | hurt 3; upgrade F | They take the sandwich and some of the hand. You'll be quicker next time.
+== hermit_school | The Slow School | any | | an outdoor class of masked adults copying movements from an ancient tortoise
+A class of adults is following a tortoise through a sequence of eleven movements. They have been on the fourth one since spring. Nobody is bored. The tortoise looks at how you're standing, and closes its eyes for a while in what you're fairly sure is pain.
+? The students' footprints are worn a hand's depth into the stone. There's an empty pair near the back.
+* Learn the fourth movement | Upgrade 1 card. Draw 1 less at the start of your next fight. | | upgrade any; flag open_draw -1; flag school 1 | You are stiff for days. You will never do it wrong again.
+* Unlearn the first three | Remove 1 starter card. | deck>7 | remove starter; flag school 1 | The tortoise opens one eye. It's the nearest thing to applause.
+== fifth_movement | The Fifth Movement | any | school | the ancient tortoise alone at sunset mid-step, one foot raised, on a high cliff
+The tortoise is ahead of you on the road. This isn't possible, and neither of you mentions it. It raises its front left foot, and you realize that you're watching the fifth movement, which takes from now until dark. When it's over the sun has gone down without eating anything. You notice you've been holding your breath.
+? Nobody in the class ever saw this. You could tell them. It would take about a year.
+* Move with it | Raise maximum HP by 5. Upgrade 1 card. | | maxhp 5; upgrade any | You finish together. It bows, which takes a while.
+* Carry it up the hill | Lose 5 HP. Choose 1 of 2 relics. | hp>5 | hurt 5; relic 2 | It weighs as much as a stove. At the top it shows you where it has been hiding things.
+== map_without | The Map Without | noon,marsh,salt | | a cartographer's table with a chart that has a perfectly cut hole in the sea
+The mapmaker has a chart with a hole cut in it, very neat, about the size of a thumb. "I didn't cut it," she says. "It came like that. Every copy came like that. I've measured the coast from both sides, and there's room for something." She puts her thumb over the hole. It fits. She doesn't seem comforted.
+? The edges of the hole are curved in little points. You'd call them bite marks, if you had to.
+* Tell her there was an island | Raise maximum HP by 4. Gain 1 Hunger. Gain 20 gold. | hunger<2 | maxhp 4; hunger 1; gold 20 | She sits down. "I knew it," she says. "I left the kettle on there."
+* Buy the chart | Pay 25 gold. See the next boss's moves. Upgrade 1 card. | gold>=25 | gold -25; reveal; upgrade any | You look at the road ahead through the hole. It's surprisingly clear.
+== teeth_marks | Something Slept Here | salt,orchard,under | | a huge circular scorch in the ground lined with small white teeth like flowers
+The ground is scorched in a ring as wide as a harbor. The sun came down here to sleep, you'd guess, and not long ago. It has left a few teeth in the ash, the small ones that come out in the night. There's also a pillow. It's far too small, and it has been very carefully plumped.
+? The pillow is embroidered with a boat. You know who did the stitching. You can't think of their name.
+* Take a tooth | Choose 1 of 2 relics. Gain 1 Hunger. | hunger<2 | relic 2; hunger 1 | It's warm for a day. At sunset it turns toward the west in your pocket.
+* Leave a coin for it | Pay 15 gold. Clear all Hunger. | gold>=15 | gold -15; cool | You slip it under the pillow. That night the sky sleeps straight through.
+== night_ferry | The Honest Ferryman | any | | a tall ferryman counting coins with two piles, a passenger's reflection missing in the water
+"I'll tell you now, it's a swindle," says the ferryman. "I take you across, you pay me, and it turns out you could've waded." He's very tired. "The last one before you cried. It's my conscience, you see. It came back. I had it out years ago." He looks at the water, which is up to his ankles.
+? His conscience is in a jar by the oars. It's rapping on the glass.
+* Pay him anyway | Pay 18 gold. Heal 10. Upgrade 1 Shell. | gold>=18 | gold -18; heal 10; upgrade S | He poles you across in complete silence, weeping with relief.
+* Wade | Lose 4 HP. Gain 15 gold. | hp>4 | hurt 4; gold 15 | It's deeper than he thought. But there are coins on the bottom.
+== overdue | Overdue | noon,marsh,under | | a librarian on a rolling ladder reaching a very long arm toward a visitor holding a book behind their back
+The library has your card on file. You took out one book, on the subject of an island, at the age of nine. It is now extremely overdue. The librarian comes down the ladder one rung at a time like someone who has been looking forward to this. "We don't take money," she says. "We take what you learned from it."
+? The date stamps on the inside cover run on for two more pages. Somebody else has been renewing it for you.
+* Return what you learned | Remove 1 card. Upgrade 1 card. | deck>7 | remove any; upgrade any | She files it under S. You feel oddly light, and remarkably good at one thing.
+* Renew it | Pay 12 gold. Raise maximum HP by 4. Heal 4. | gold>=12 | gold -12; maxhp 4 | "It's due the day after tomorrow," she says, and stops, and frowns, and writes something else.
+# Company, debts and changed minds
+== somebodys_dog | Somebody's Dog | salt,market,orchard | | a scruffy wiry sea dog with a tag it will not show, sitting politely beside a dry well at dusk, tail blurred
+There is a dog sitting by a dry well as though it had been told to. The rope is chewed. The bucket is full of sticks, sorted by length. When you stop, it stands up, shakes hands with you, and falls in beside your left boot. It doesn't look back at the well, although something down there says good boy.
+? The tag on its collar has your island's name on it. The dog turns its head so that you can't read the rest.
+* Let it come along | Somebody's Dog walks with you for 3 fights. Each turn it bites the leftmost enemy for 4. | | friend somebodys_dog 3; flag dog 1 | It walks slightly ahead, the way dogs do when they know where you're going and you don't.
+* Give it a proper meal | Lose 4 HP. Choose 1 of 2 relics. | hp>4 | hurt 4; relic 2 | You go without. It digs for a minute and brings you what it had been saving.
+== well_wisher | The Voice in the Well | any | dog | a stone well at night with a warm glow deep inside and a rope going down taut, a ball resting on the rim
+The well has caught up with you, as wells do. "Is he eating?" it asks. You say he is. There's a pause while something very large, a long way down, pulls itself together. "He likes the ball," it says, and a ball comes up on the rope, quite dry, along with a few other things it must have taken a year to push up here.
+? You drop a stone to see how deep it goes. After a while the stone is handed back.
+* Take the ball | Choose 1 of 2 relics. | | relic 2 | You throw it once, down the road. Neither of you says who fetched it.
+* Stay and talk a while | Heal 14. Clear all Hunger. | | heal 14; cool | You tell it about the walks. It asks sensible questions.
+== patient_snail | The Patient Snail | market,marsh,under | | a huge gentle snail with a shuttered little house for a shell, a lamp in its window, on a wet causeway
+A snail the size of a cart has been overtaking you since this morning. It draws level now, breathing hard. There's a small house on its back with the shutters closed and a lamp in the window. "I'm not in a race," it says, before you've said anything at all. "But if I were, I should like it noted who was in front."
+? Somebody in the little house is practicing the accordion very quietly, and stops whenever you do.
+* Walk at its pace | The Patient Snail walks with you for 3 fights. Each turn it gives you 3 Guard. | | friend the_patient_snail 3 | You learn a great deal about gravel. It keeps itself between you and the weather.
+* Admit that it won | Upgrade 1 Shell. | | upgrade S | It takes this very well. It shows you how it does corners.
+== unpaid_gull | The Unpaid Gull | salt,market,noon | | a furious one-legged gull in a tiny clerk's waistcoat standing on a pile of unpaid envelopes
+A gull in a waistcoat lands on your pack and reads you a letter of resignation. It's addressed to the sun. "Eleven years I've carried his post," says the gull. "He eats it. He eats the letters, he eats the stamps, he had a go at the bag." It looks you up and down with one flat yellow eye. "Are you hiring?"
+? The letter is well argued. The third paragraph has been pecked out, probably on legal advice.
+* Take it on | The Unpaid Gull flies with you for 3 fights. You draw 1 more card on turns 1, 2 and 3. | | friend the_unpaid_gull 3 | It says it doesn't do mornings, weather or fish. It then does all three, complaining.
+* Buy the waistcoat | Pay 30 gold. Choose 1 of 2 relics. | gold>=30 | gold -30; relic 2 | There are things in the pockets. The gull says those are your problem now.
+== spare_shadow | A Spare Shadow | orchard,noon,under | | a lone human shadow sitting on a wall with no one casting it, swinging its legs, hat in hands
+A shadow is sitting on a wall by itself with its hat in its hands. Its person went into the sun some time ago and it didn't like to follow. "I can do most things at floor level," it says. "I'm a good match for height. I wouldn't be any trouble at lunch." Your own shadow edges over a little, to make room.
+? In a certain light you can see that it is still holding someone's hand. In a certain light so can it.
+* Let it walk with you | The Spare Shadow walks with you for 3 fights. When you play a Memory, it hits the leftmost enemy for 6. | | friend the_spare_shadow 3 | It gets the walk nearly right. By evening you have stopped noticing which of them is yours.
+* Stand still for it | Lose 5 maximum HP. Upgrade 2 cards. | | maxhp -5; upgrade any; upgrade any | It traces you, carefully, for later. You feel somewhat thinner around the edges.
+== smallest_ferry | The Smallest Ferry | marsh,noon,under | | a teacup sized ferry boat with a tiny stern captain, crossing a puddle on an empty road, lamp lit
+A ferry the size of a teacup is crossing a puddle in the road. It has a funnel, a flag and a queue. The captain, who is about as tall as your thumb, looks at your boots and then at his boat, and does some sums. "We could take you in stages," he says. Behind you the queue clears its throat.
+? The timetable lists four stops. Three are other parts of the puddle. The fourth is the inside of the sun.
+* Carry the ferry instead | The Smallest Ferry rides with you for 3 fights. When the sun bites, gain 12 Guard and draw 2. | | friend the_smallest_ferry 3 | You put it in your top pocket. The passengers agree that it's the best crossing in years.
+* Pay the fare anyway | Pay 20 gold. Heal 16. | gold>=20 | gold -20; heal 16 | You sit by the puddle until they've all gone over. It takes the afternoon. Nobody is lost.
+== itemized_bill | The Itemized Bill | market,noon,salt | | a waiter with a paper face unrolling an endless restaurant bill down a cliff road
+A waiter catches up with you, out of breath, holding a bill that goes back down the road and round the corner. "For the view," he says. "The air, two sittings. One horizon, large." It is itemized and it is, annoyingly, correct. "Of course we can put it on your account," he says. "Everyone does. It only bites a little."
+? Near the bottom someone has charged you for a dessert you did not order and then crossed it out, with a small apology.
+* Put it on the account | Gain 80 gold. Add an Unpaid Bill to your deck. | | gold 80; curse unpaid_bill | He gives you change from a sum you never paid. The bill folds itself very small and gets into your cards.
+* Settle up like a grown person | Pay 40 gold. Remove 1 card. | gold>=40 deck>7 | gold -40; remove any | He tears off the last yard of the bill and hands you a mint. You feel about a stone lighter.
+== used_star | A Star, Slightly Used | orchard,under,marsh | | a salesman in a midnight coat opening it to show dim stars pinned inside, one of them glaring
+The man opens his coat. There are stars pinned to the lining, most of them asleep. "One careful owner," he says, about the big one. It gives you a look of real dislike. "They fall, you see, and somebody has to pick them up. This one didn't fall. This one jumped." He won't say what it was jumping at.
+? There's a gap in the row, about sun-sized, with the pin still in it.
+* Take the angry one | Choose 1 of 3 relics. Add a Bad Star to your deck. | | relic 3; curse bad_star | It comes with a drawer of its previous owner's things. It hums at night, in the wrong key.
+* Take a sleeping one | Pay 35 gold. Upgrade 1 Star. | gold>=35 | gold -35; upgrade T | It fits in your palm and snores. Your hand is warm for the rest of the day.
+== left_luggage | Left Luggage | salt,marsh,noon | | a long counter in the desert stacked with old trunks, one small suitcase shaking slightly, an attendant with a ticket
+"You've been a long time," says the attendant, and puts a small suitcase on the counter. It's yours. It has the scuff from the harbor steps. You remember packing it, and you remember deciding very firmly not to come back for it. "There's no charge," he says. "People tend to feel that the case is the charge."
+? You put your ear to the lid. Somebody inside is putting on a brave voice for somebody else.
+* Take it with you | Raise maximum HP by 10. Add an Old Grief to your deck. | | maxhp 10; curse old_grief; flag luggage 1 | It weighs exactly what you thought it would. After a mile or so you find you're standing straighter.
+* Leave it another year | Lose 6 HP. Gain 45 gold. | hp>6 | hurt 6; gold 45 | He refunds the deposit without a word. It's the not saying anything that stings.
+== unpacked | Unpacked | any | luggage | an open small suitcase on a table by lamplight with ordinary objects laid out neatly, a masked pilot sitting before it
+You stop for the night, and the suitcase is on the table before you've sat down. It isn't locked. It never was. Inside there's a comb, a spoon, half a ticket and a list in somebody else's handwriting of things you were going to do that summer. You did one of them, it turns out. You did it yesterday, without noticing.
+? The other half of the ticket has been in your pocket all along.
+* Put things where they belong | Remove up to 2 cards you have added. | nonstarter deck>8 | remove nonstarter; remove nonstarter | It takes until morning. The case, when you close it, weighs about as much as a case.
+* Finish the list | Upgrade 2 cards. Gain 1 Hunger. | hunger<2 | upgrade any; upgrade any; hunger 1 | There's one item left when the light goes. You keep the pencil.
+== signpost_painter | The Signpost Painter | any | | a painter on a tall ladder repainting a crooked signpost with many arms in a barren crossroads, dripping red paint
+A painter is up a ladder, changing where the road goes. "It isn't lying," she says around the brush. "Roads are very suggestible. You put up a sign and by the evening they've come round to it." The arm that points ahead is still wet. She looks at the name on it and pulls a face. "I could do you the other fellow."
+? One arm of the signpost points straight up. It has been painted out nine times, by nine different hands.
+* Ask for the other fellow | Change the boss at the end of this road and see its moves. Gain 20 gold. | | boss; gold 20 | She paints with her tongue out. Far ahead something enormous stops, sighs and goes home, and something else gets up.
+* Hold the ladder | Upgrade 1 card. | | upgrade any | You learn how to look at a thing until it decides to be there.
+# Hoards: one per region, reached only from the chart
+== hoard_salt | The Drowned Till | salt | | a huge iron cash till half buried in dry sea sand, drawer open like a jaw, gold light and small relics inside, a masked pilot crouching in front
+A ship's till the size of a cottage has washed up where there is no longer any sea to wash it. The drawer sticks out like a lower jaw. Inside, on green felt, somebody has sorted a hundred years of lost property into two neat piles. The sun leans closer. It has always liked watching people decide.
+? The receipt in the slot is made out to you. The amount has been left blank.
+* Reach right in | Gain 1 Hunger. Choose 1 of 2 relics. | hunger<2 | hunger 1; relic 2 | The drawer closes on your sleeve, not your hand. You call that a bargain.
+* Force the hinge | Lose 9 HP. Choose 1 of 2 relics. | hp>9 | hurt 9; relic 2 | It takes a shoulder, and then it takes most of the shoulder. The drawer gives before you do.
+* Take the loose change | Gain 28 gold. | | gold 28 | You take only what has rolled out onto the sand. The till looks almost disappointed.
+== hoard_market | Unclaimed Goods | market | | a hanging net bursting with parcels and glinting relics suspended over a bottomless drop between market ropes, a masked figure reaching from a plank
+Below the last row of stalls hangs a net nobody has hauled in for years. Everything dropped in the market lands here in the end: parcels, hats, one patient goat. The net is held by a single knot. The sun has found an angle between the awnings and is lighting the best things from behind, like a shopkeeper.
+? The goat has a label on its collar. It says "paid."
+* Lean out for it | Gain 1 Hunger. Choose 1 of 2 relics. | hunger<2 | hunger 1; relic 2 | For a moment only your belt is still in the market. Then you have it, and you have your belt too.
+* Climb down the net | Lose 9 HP. Choose 1 of 2 relics. | hp>9 | hurt 9; relic 2 | The rope burns both palms. The goat watches you the whole way, chewing.
+* Sell the hats | Gain 28 gold. | | gold 28 | There is always someone who has just lost a hat.
+== hoard_orchard | The Windfall | orchard | | a pit of fallen glass fruit glowing in the roots of a black tree, relics caught inside the fruit like insects in amber
+Where two roots cross there is a hollow, and in the hollow is everything the orchard has let go of. The glass has rolled together and half melted. There are things inside it, held the way amber holds a fly. A small wasp made of light walks over the heap, counting. It gets to the end and starts again.
+? One of the things in the glass is still moving, but only when you look at the wasp.
+* Break the top fruit | Gain 1 Hunger. Choose 1 of 2 relics. | hunger<2 | hunger 1; relic 2 | It breaks with a sound like a held breath let go. Overhead, something licks its lips.
+* Dig with your hands | Lose 9 HP. Choose 1 of 2 relics. | hp>9 | hurt 9; relic 2 | Glass is honest about what it is. You get the thing out, and most of the glass out of you.
+* Plant something of yours | Copy 1 card you have added. | nonstarter | dup | By morning there are two of it, and neither will say which one you planted.
+== hoard_marsh | Dead Letter Office | marsh | | a leaning post office of folded paper sunk to its windows in a reed marsh, pigeonholes glowing, wrapped objects spilling out
+The office has sunk to its windowsills and stayed open. Every pigeonhole holds a parcel with no address, or with an address nobody will admit to. A notice asks customers not to feed the clerk. There is no clerk. There is a stool, still turning slowly, and a warm cup of ink with a spoon in it.
+? Your own handwriting is on eleven of the parcels. You do not remember being so angry.
+* Sign for one | Gain 1 Hunger. Choose 1 of 2 relics. | hunger<2 | hunger 1; relic 2 | You sign with somebody else's name. The parcel sighs and lets go of the shelf.
+* Wade in and take one | Lose 9 HP. Choose 1 of 2 relics. | hp>9 | hurt 9; relic 2 | The water is mostly old grudges. It stings all the way up to the ribs.
+* Post something of yours | Remove 1 card. Draw 2 more in your next fight. | deck>7 | remove any; flag open_draw 2 | You write the address of someone who moved away. The slot takes it with great care.
+== hoard_noon | The Shadow Vault | noon | | a palace vault where shadows of precious objects hang on hooks while light pours through a keyhole shaped like a tooth
+The palace keeps its valuables as shadows, because shadows are easier to stack. They hang on hooks in long rows: crowns, clocks, a rowing boat, somebody's favorite dog. The light comes through one keyhole. If you stood in it, whatever you were holding would be real again, and so would whatever was holding you.
+? The hook at the end is empty and has your height marked on it in pencil.
+* Stand in the light | Gain 1 Hunger. Choose 1 of 2 relics. | hunger<2 | hunger 1; relic 2 | It takes a second to remember its own weight. Something behind the keyhole blinks.
+* Pull it off the hook | Lose 9 HP. Choose 1 of 2 relics. | hp>9 | hurt 9; relic 2 | The shadow comes away with a little of yours still attached.
+* Hang up some of yourself | Lose 6 max HP. Choose 1 of 3 relics. | | maxhp -6; relic 3 | The hook at the end fits. You walk out lighter, and slightly see-through at the elbows.
+== hoard_under | What the Dark Kept | under | | an enormous sleeping stone hand in a cavern, open palm full of relics and coins, a tiny lantern bearer climbing the thumb
+A stone hand the size of a chapel lies open in the dark, palm up. People have been leaving things in it for longer than there have been people. The fingers are not quite as far apart as they were when you came in. It isn't a trap. It's only that the hand has been asleep a long time and is starting to dream about holding something.
+? The lines on the palm are roads. One of them is the road you took to get here.
+* Take it quickly | Gain 1 Hunger. Choose 1 of 2 relics. | hunger<2 | hunger 1; relic 2 | You're out before the thumb arrives. Far above, a second tooth of light comes down to look for you.
+* Prise the fingers back | Lose 9 HP. Choose 1 of 2 relics. | hp>9 | hurt 9; relic 2 | It lets you have it. It holds on just long enough to say that it could have.
+* Leave it your lantern | Cool Hunger to 0. The Spare Shadow walks with you for 4 fights. | | cool; friend the_spare_shadow 4 | The fingers close round the light and sleep better. Your shadow, with nothing to do, comes too.

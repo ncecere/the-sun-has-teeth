@@ -1,0 +1,105 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref_type != 'tag' }}
+
+env:
+  GODOT: .tools/godot
+
+jobs:
+  test:
+    name: Rules and saves
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/cache@v6
+        with:
+          path: .tools
+          key: godot-${{ hashFiles('tools/get_godot.sh') }}
+      - run: tools/get_godot.sh
+      - run: sudo apt-get update -q && sudo apt-get install -qy zsh
+      - name: Import twice, as on any fresh checkout
+        run: for i in 1 2; do $GODOT --headless --path . --import > import.log 2>&1 || true; done; tail -3 import.log
+      - run: tools/test.sh
+      - if: failure()
+        run: tail -n 40 tests/out/*.txt
+
+  build:
+    name: Windows, macOS and Linux packages
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/cache@v6
+        with:
+          path: .tools
+          key: godot-${{ hashFiles('tools/get_godot.sh') }}
+      - run: tools/get_godot.sh
+      - run: python3 tools/export.py
+      - run: tools/package.sh
+      - uses: actions/upload-artifact@v7
+        with:
+          name: packages
+          path: builds/release
+          compression-level: 0
+          retention-days: 14
+
+  start:
+    name: Start it on ${{ matrix.name }}
+    needs: build
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: windows-latest, name: Windows, file: windows.zip }
+          - { os: ubuntu-latest, name: Linux, file: linux.tar.gz }
+          - { os: macos-latest, name: macOS, file: macos.zip }
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: tools
+      - uses: actions/download-artifact@v8
+        with:
+          name: packages
+          path: packages
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update -q && sudo apt-get install -qy xvfb libgl1 libgl1-mesa-dri libxcursor1 libxinerama1 libxrandr2 libxi6 libasound2t64 libpulse0
+      - name: Unpack, open every kind of screen and play a voyage
+        run: |
+          for kind in "" Demo; do tools/try_package.sh "packages/TheSunHasTeeth$kind-${{ matrix.file }}"; done
+
+  release:
+    name: Publish the downloads
+    if: github.ref_type == 'tag'
+    needs: [test, build, start]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: docs
+      - uses: actions/download-artifact@v8
+        with:
+          name: packages
+          path: packages
+      - run: gh release create "$GITHUB_REF_NAME" packages/* --title "Playtest $GITHUB_REF_NAME" --notes-file docs/RELEASE_NOTES.md --verify-tag
+        env:
+          GH_TOKEN: ${{ github.token }}

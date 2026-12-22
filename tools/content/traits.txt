@@ -1,0 +1,68 @@
+# id | trait and size | what the player reads | keepsake: what a move stolen from it also does
+tithe_crab|||
+net_widow|cling|Catch and Release. The first card you feed her each fight goes to your discard pile, not to the sun.|blunt 3 all
+kelp_hound|pack 3|Scent. Once a Fang draws blood, its other Fang this turn hits for 3 more.|hurt 3 all
+ink_bailiff|fee 2|Witness Fee. Let his Star happen and you draw 2 more next turn.|draw 1
+splinter_ray|sheds 2|Splinters. Let one of its Fangs draw blood and 2 Shards are in your hand next turn. Once a turn.|make shard 1
+salt_giant|shellback|Slow Thaw. Half of its unspent Guard stays. Break all of it and you have 1 more Spark next turn.|next guard 5
+toll_gull|jealous 1|Toll. Each time you feed, the gull gains 1 Power.|next spark 1
+knife_monger|pack 2|Matched Set. Once a Fang draws blood, his other Fang this turn hits for 2 more.|hurt 4 all
+kite_eel|float|Lighter than Air. The first hit each turn does it half damage.|draw 1
+barrel_saint|heavy 4|Full Barrel. While he has Guard, his Fangs hit for 4 less.|guard 4
+moth_broker|feast 4|Commission. When he draws blood he heals 4, once a turn.|guard 3
+stilt_walker|wobble 2|On Stilts. Each of your hits for 5 or less takes 2 off his first Fang.|next draw 1
+glass_locust|husk|Bitter Husk. Break its Guard with a hit and a Shard falls into your hand, once a turn.|make shard 1
+bark_witch|parting 6|Last Word. When she falls she hits you for 6. She cannot kill you with it.|briar 2 all
+shard_stag|stagger 12|Broken Crown. Hit it for 12 or more at once and its last move is canceled, once a turn. This gives no Memory.|hurt 4 all
+pruner|cutback 3|Tidy Rows. The third card you play each turn is Burned.|blunt 4 all
+fruit_thief|feast 5|Sweet Tooth. When he draws blood he heals 5, once a turn.|guard 5
+soot_moth|drawn 2|Drawn to Light. Its Fangs hit for 2 more for each tooth lit when your turn begins.|next guard 5
+blot_toad|brine|Blot. Each move you steal from it puts a Brine in your discard pile.|blunt 3 all
+crane_knight|duel 6|Fair Duel. Strike him with exactly one Fang card in a turn and his first Fang hits for 6 less.|guard 5
+quill_boar|spines 3|Quills. The first Fang card that hits it each turn costs you 3 HP.|hurt 5 all
+envelope_bat|copy|Carbon Copy. The first time you gain Guard each turn, it gains half as much.|draw 1
+reed_ferryman|fare 8|Fare. End your turn with any Spark unspent and his first Fang hits for 8 less.|next spark 1
+wax_sentinel|melts 3|Running Wax. Each of your hits takes 3 off his Shells this turn.|next guard 6
+brass_mantis|clockwork 2|Clockwork. Each Shell you play takes 2 off its first Fang. Each Fang you play puts 1 on.|hurt 5 all
+starved_comet|fury 5|Closing In. Below half HP its Fangs hit for 5 more.|spark 1
+gold_usher|rope 2|Velvet Rope. You cannot steal his first move until you have made two plays this turn. Memories count.|guard 6
+dark_matron|manners 6|Good Manners. End a turn without feeding and gain 6 Guard.|draw 1
+page_of_suns|turncoat|Order of Service. Steal one of its moves and the other turns about: Fang becomes Shell, Shell becomes Fang.|next draw 1
+lens_bearer|ripen 2|Focus. Each turn you steal nothing from it, its Fangs hit for 2 more. Stealing puts them back.|blunt 5 all
+candle_thief|snatch|Light Fingers. If its Fang draws blood, it takes back the move you stole this turn.|next spark 1
+blind_cartographer|even 6|Dead Reckoning. End your turn on an even number of plays and his first Fang hits for 6 less. Memories count.|draw 1
+star_louse|swarm 2|Swarm. Every hit after your first each turn does it 2 more.|hurt 5 all
+moon_calf|waxing 4|Waxing Moon. On even turns its Fangs hit for 4 more. On odd turns, 2 less.|next guard 8
+well_keeper|knot 5|Deep Rope. Steal the first move and the second loses 5. Steal the second and the first gains 5. Stars do not change.|briar 3 all
+coal_angel|wary|Once Burned. It never falls for the same suit of card twice running.|spark 1
+longshore_judge|||guard 4
+keel_eater|||next guard 8
+auctioneer|||next spark 1
+grandfather_winch|||draw 1
+glassblower|||make shard 2
+granny_graft|||next guard 6
+postmistress|||draw 1
+drowned_librarian|||blunt 5 all
+ninefold_lion|||hurt 8 all
+horizon_engine|||spark 1
+sleepless|||draw 1
+excavator|||hurt 8 all
+the_city_that_swims|||guard 5
+the_dry_fleet|||hurt 5 all
+debt_collector|||next spark 1
+weather_seller|||blunt 4 all
+the_bride_of_thorns|||briar 3 all
+the_glasshouse_wolf|||draw 1
+unsent_letter|||draw 1
+ink_tide|||blunt 5 all
+the_noon_regent|||spark 1
+the_last_shadow|||guard 8
+upside_down_king|||hurt 8 all
+mother_of_tides|||next guard 8
+the_first_hunger|||guard 8
+rope_mother|knot 4|Apron Strings. Steal her first move and the second loses 4. Steal the second and the first gains 4. Stars do not change.|blunt 4 all
+pocket_choir|harmony|Harmony. Play a Fang, a Shell and a Star in one turn and its last move is canceled. This gives no Memory.|next draw 1
+grave_hen|egg 10|Last Egg. The first time she falls she gets up again with 10 HP.|heal 3
+wet_accountant|bill|Running Total. Half of what you steal from him is added to his first Fang next turn.|spark 1
+matchbox_king|fuse 20|Short Fuse. On turn 5 he goes up all at once: one Fang for 20, and then there is no king.|hurt 5 all
+lidless|stare 2|Seen You. When you end your turn, its first Fang hits for 2 more for each card still in your hand.|draw 1

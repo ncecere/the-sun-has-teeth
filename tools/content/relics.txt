@@ -1,0 +1,87 @@
+# name | tier | rule text | behaviour json | visual
+Whalebone Point|common|First Fang played each combat deals 4 more on its first hit.|{"t":[{"on":"preplay","suit":"F","lim":"combat","fx":"edge 4"}]}|
+Borrowed Claw|common|After playing a Shell Memory deal 5 to the leftmost living enemy.|{"t":[{"on":"mem","suit":"S","fx":"hurt 5"}]}|
+Widow's Penny|common|Gain 7 extra gold after a normal encounter.|{"stat":{"gold_normal":7}}|
+Red Thread|common|Start each fight with 4 Guard.|{"t":[{"on":"combat","fx":"guard 4"}]}|
+Untrue Knife|common|First time each combat you make your third play in a turn, Memories included, draw 2.|{"t":[{"on":"play","nth":3,"lim":"combat","fx":"draw 2"}]}|
+Small Moon|common|First time each combat you would gain at least 8 Guard at once, gain 4 more.|{"t":[{"on":"guard","min":8,"lim":"combat","fx":"guard 4"}]}|
+Gilded Seed|common|At a refuge, upgrading a card also heals 3 HP.|{"stat":{"refuge_upgrade_heal":3}}|
+Midsummer|common|Heal 3 HP after an elite victory.|{"stat":{"heal_elite":3}}|
+Lopsided Sky|common|The first Star you play each fight gives 1 Spark.|{"t":[{"on":"play","suit":"T","lim":"combat","fx":"spark 1"}]}|
+Cold North|common|Draw one extra card on turn 2.|{"t":[{"on":"turn","turn":2,"fx":"draw 1"}]}|
+Shed Tooth|common|The sun's first bite in each region costs 3 less HP.|{"stat":{"feed_discount_region":3}}|
+Letter Home|common|Once per region take one additional card from the same reward offer.|{"stat":{"letter_home":1}}|
+Pickpocket|common|After playing your first Fang Memory each combat, draw 1.|{"t":[{"on":"mem","suit":"F","lim":"combat","fx":"draw 1"}]}|
+Green Flash|common|The first time you skip a draft in each region, you may remove a card for free.|{"stat":{"green_flash":1}}|
+The Red Wreath|common|At combat start lose 2 HP, stopping at 1. Gain 1 extra Spark on turns 1 and 2.|{"t":[{"on":"combat","fx":"bleed 2"},{"on":"turn","turn":1,"fx":"spark 1"},{"on":"turn","turn":2,"fx":"spark 1"}]}|
+Salt Heart|common|First hit to your HP each combat is reduced by 4 after Guard.|{"stat":{"salt_heart":4}}|
+Harbor Loaf|common|Heal 2 HP after every victory.|{"stat":{"heal_win":2}}|a crusty round loaf with a sun scored on top
+Spare Button|common|Draw 1 extra card on turn 1.|{"t":[{"on":"turn","turn":1,"fx":"draw 1"}]}|a big carved bone button with four holes and red thread
+Tin Compass|common|The first Star you play each turn gives 2 Guard.|{"t":[{"on":"play","suit":"T","lim":"turn","fx":"guard 2"}]}|a battered tin compass with a crooked needle
+Knuckle of Coral|common|Every fourth Fang you play in a combat also deals 6 to the leftmost enemy.|{"t":[{"on":"play","suit":"F","every":4,"fx":"hurt 6"}]}|a red coral branch shaped like a knuckle
+Cracked Lens|common|The first card you Feed each combat draws 1.|{"t":[{"on":"feed","lim":"combat","fx":"draw 1"}]}|a round spectacle lens with one crack
+Oyster Ledger|common|When you Feed, gain 3 Guard.|{"t":[{"on":"feed","fx":"guard 3"}]}|an oyster shell opened like a small book
+Salted Twine|common|End a turn without feeding to gain 4 Guard.|{"t":[{"on":"end","nofed":1,"fx":"guard 4"}]}|a ball of white-crusted twine
+Fisherman's Thumb|common|When a Memory expires unused, gain 6 Guard.|{"t":[{"on":"expire","fx":"guard 6"}]}|a leather thumb guard with a hook through it
+Lantern Wick|common|Gain 2 Spark on turn 3.|{"t":[{"on":"turn","turn":3,"fx":"spark 2"}]}|a burning wick curled like a question mark
+Widow's Walk|common|Start elite and boss fights with 8 Guard.|{"t":[{"on":"combat","big":1,"fx":"guard 8"}]}|a tiny rooftop balcony railing
+Stitched Glove|common|Locked hits deal 3 less.|{"stat":{"locked_less":3}}|a leather glove sewn with thick red stitches
+Dogfish Purse|common|Skipping a draft pays 8 more gold.|{"stat":{"skip_gold":8}}|a black leathery egg purse with curled corners
+Merchant's Eyelash|common|Cards cost 10 less gold in shops.|{"stat":{"shop_card_off":10}}|one long curled eyelash pinned to a velvet square
+Folded Boat|common|Paid removals cost 15 less gold.|{"stat":{"removal_off":15}}|a folded paper boat
+Cold Kettle|common|Resting at a refuge heals 8 more.|{"stat":{"refuge_heal":8}}|a dented iron kettle with frost
+Second Pillow|common|Arriving at a refuge heals 5.|{"stat":{"refuge_enter":5}}|a small striped pillow
+Gravel Tooth|common|While two teeth are lit, your first Fang each turn hits for 3 more.|{"t":[{"on":"preplay","suit":"F","hunger":2,"lim":"turn","fx":"edge 3"}]}|a tooth made of rough grey gravel
+Moth Paper|common|When one of your cards Burns, gain 3 Guard.|{"t":[{"on":"burn","fx":"guard 3"}]}|a square of paper eaten by moths, edges smouldering
+Black Thread|common|The first defeat in each combat gives 1 Spark and draws 1.|{"t":[{"on":"kill","lim":"combat","fx":"spark 1; draw 1"}]}|a wooden spool of black thread and a needle
+Weighted Dice|common|The first time your deck is shuffled again each turn, gain 1 Spark.|{"t":[{"on":"shuffle","lim":"turn","fx":"spark 1"}]}|two bone dice, pips are tiny suns
+Cuttlebone|common|Every third Shell you play in a combat gives 5 Guard.|{"t":[{"on":"play","suit":"S","every":3,"fx":"guard 5"}]}|a white cuttlebone with a carved spiral
+Pearl Button|common|Star Memories also give 5 Guard.|{"t":[{"on":"mem","suit":"T","fx":"guard 5"}]}|a glowing pearl set in a gold ring
+Rust Flake|common|Elites and bosses begin combat 8 HP lower.|{"t":[{"on":"combat","big":1,"fx":"wound 8"}]}|a jagged flake of orange rust
+Red Herring|common|On turn 1, the first enemy Fang is weakened by 4.|{"t":[{"on":"turn","turn":1,"fx":"blunt_first 4"}]}|a bright red smoked fish
+Ninth Wave|common|Your ninth play each combat, Memories included, deals 9 to all enemies.|{"t":[{"on":"play","count":9,"lim":"combat","fx":"hurt 9 all"}]}|a curl of nine nested wave crests
+Rolled Chart|common|Elite victories pay 15 more gold.|{"stat":{"gold_elite":15}}|a rolled sea chart tied in red
+Paper Crane|common|The first time you fall to half HP or less in a combat, gain 10 Guard.|{"t":[{"on":"half","lim":"combat","fx":"guard 10"}]}|a folded paper crane with one burnt wing
+Sea Glass|common|The first Shell you Feed each combat gives 1 Spark next turn.|{"t":[{"on":"feed","suit":"S","lim":"combat","fx":"next spark 1"}]}|a smooth lump of turquoise sea glass
+Old Receipt|common|The first card you buy in each shop costs 20 less gold.|{"stat":{"shop_first_off":20}}|a long curling blank paper receipt with a spike through it
+Bottled Breath|common|When the sun bites, gain 8 Guard and draw 1.|{"t":[{"on":"bite","fx":"guard 8; draw 1"}]}|a corked bottle holding a swirl of pale breath
+Iron Crumb|common|Raise maximum HP by 7 and heal 7.|{"pickup":{"max_hp":7}}|a small bitten iron nugget
+Honest Scale|common|Drafts show one more card.|{"stat":{"draft_plus":1}}|a small balanced hand scale
+Tailor's Chalk|common|The first card costing 2 or more each combat costs 1 less.|{"stat":{"big_first":1}}|a wedge of blue tailor's chalk
+Sleepless Eye|common|Keep your whole hand at the end of turn 1.|{"stat":{"keep_turn1":1}}|a wide open eye in a gold almond frame
+Barnacle Crown|common|Up to 4 Guard stays with you between turns.|{"stat":{"guard_keep":4}}|a small crown of grey barnacles
+Quiet Oar|common|End a turn without playing a Fang to gain 5 Guard.|{"t":[{"on":"end","nofang":1,"fx":"guard 5"}]}|an oar wrapped in cloth
+Tide Clock|common|On turn 5, deal 12 to all enemies.|{"t":[{"on":"turn","turn":5,"fx":"hurt 12 all"}]}|a round clock face with waves instead of numerals and one hand
+Tea Tin|common|The first card costing 0 you play each turn gives 2 Guard.|{"t":[{"on":"play","zero":1,"lim":"turn","fx":"guard 2"}]}|a square painted tea tin
+Pocket Sand|common|After you play a Star Memory, every enemy loses 1 Power.|{"t":[{"on":"mem","suit":"T","fx":"unpower 1 all"}]}|a torn pocket pouring sand
+Loaded Shell|common|The first hit you block completely each turn deals 4 back.|{"t":[{"on":"blocked","lim":"turn","fx":"riposte 4"}]}|a spiral seashell stuffed with iron shot
+Ferryman's Fee|common|Gain 40 gold now, and 15 on reaching each new region.|{"pickup":{"gold":40},"stat":{"gold_region":15}}|two flat coins on closed painted eyelids
+Marrow Spoon|common|Defeating an enemy heals 2.|{"t":[{"on":"kill","fx":"heal 2"}]}|a long thin bone spoon
+Lost Shoe|common|Arriving at a story heals 4.|{"stat":{"story_heal":4}}|one small old leather shoe, laces trailing
+Empty Frame|common|Begin each combat with a Shard in hand.|{"t":[{"on":"turn","turn":1,"fx":"make shard 1"}]}|an empty gilt picture frame
+Hollow Sun|boss|Gain 1 more Spark every turn. Bites cost 3 more HP.|{"stat":{"spark":1,"feed_loss":3}}|a brass sphere torn open like a citrus peel
+Sealed Hull|boss|Begin combat with 8 Guard. Draw 1 fewer on turn 1.|{"t":[{"on":"combat","fx":"guard 8"}],"stat":{"draw_turn1":-1}}|a miniature keel sewn shut with red thread
+Red Ledger|boss|Cards you buy or draft from now on arrive upgraded. Lose 7 maximum HP.|{"pickup":{"max_hp":-7},"stat":{"auto_upgrade":1}}|a paper fan with seven corners missing
+Glass Stomach|boss|Draw 1 more every turn. Resting heals half as much.|{"stat":{"draw":1,"rest_half":1}}|a transparent glass flask shaped like a stomach with a fish inside
+Crooked Crown|boss|Elites give a second relic. Normal fights pay 8 less gold.|{"stat":{"elite_extra":1,"gold_normal":-8}}|a crown bent badly to one side
+Black Candle|boss|Fang Memories can reach 22. Shell Memories stop at 6.|{"stat":{"cap_f":8,"cap_s":-6}}|a black candle burning with a white flame
+Borrowed Lung|boss|Playing a Memory gives 1 Spark. Letting one expire costs 3 HP.|{"t":[{"on":"mem","fx":"spark 1"},{"on":"expire","fx":"losehp 3"}]}|a paper lung with rope veins
+Drowned Anchor|boss|Up to 12 Guard stays with you between turns. Gain 1 less Spark on turn 1.|{"stat":{"guard_keep":12,"spark_turn1":-1}}|an anchor dripping black water
+Wolf Tax|boss|Every Fang hits for 2 more on its first hit, a stolen one too. Every Shell card gives 1 less Guard.|{"t":[{"on":"preplay","suit":"F","fx":"edge 2"}],"stat":{"shell_minus":1}}|a wolf's jawbone holding a coin
+Empty Cradle|boss|Upgrade every starter card you own. Lose 6 maximum HP.|{"pickup":{"max_hp":-6,"upgrade_starters":1}}|an empty wooden cradle on dark waves
+Last Light|boss|Gain 2 more Spark on turn 1. From turn 6, gain 1 less Spark.|{"stat":{"spark_turn1":2,"spark_late":-1}}|a single match flame reflected in a black pool
+Toothless Smile|boss|Bites cost no HP. Every Feed costs 2 HP.|{"t":[{"on":"feed","fx":"losehp 2"}],"stat":{"feed_loss":-99}}|a smiling mask with no teeth
+# company: walks with the pilgrim for a few fights, works like a relic, is never offered as one
+Somebody's Dog|friend|Bites the leftmost enemy for 4 at the start of each turn.|{"t":[{"on":"turn","fx":"hurt 4"}]}|a scruffy wiry sea dog
+The Patient Snail|friend|Gives you 3 Guard at the start of each turn.|{"t":[{"on":"turn","fx":"guard 3"}]}|a huge gentle snail with a little shuttered house for a shell
+The Unpaid Gull|friend|You draw 1 more card on turns 1, 2 and 3.|{"t":[{"on":"turn","turn":1,"fx":"draw 1"},{"on":"turn","turn":2,"fx":"draw 1"},{"on":"turn","turn":3,"fx":"draw 1"}]}|a furious one-legged gull in a waistcoat
+The Spare Shadow|friend|When you play a Memory, it hits the leftmost enemy for 6.|{"t":[{"on":"mem","fx":"hurt 6"}]}|a lone human shadow with its hat in its hands
+The Smallest Ferry|friend|When the sun bites, gives you 12 Guard and draws 2.|{"t":[{"on":"bite","fx":"guard 12; draw 2"}]}|a teacup sized ferry with a funnel and a flag
+# more bargains
+Salted Wound|boss|Start each fight by losing 4 HP, but never your last, and dealing 14 to all enemies.|{"t":[{"on":"combat","fx":"bleed 4; hurt 14 all"}]}|a red bandage round a lump of white salt
+Hungry Mirror|boss|Fang Memories hit for 6 more. Every fight begins by lighting a tooth.|{"t":[{"on":"combat","fx":"hunger 1"}],"stat":{"mem_fang":6}}|a hand mirror whose glass is a dark mouth
+Long Table|boss|End a turn without feeding and next turn you gain 1 Spark and draw 1 more. Each Feed costs 1 HP.|{"t":[{"on":"end","nofed":1,"fx":"next spark 1; next draw 1"},{"on":"feed","fx":"losehp 1"}]}|a very long table with one empty plate
+Lit Fuse|boss|Gain 1 more Spark every turn. Every enemy starts with 1 Power.|{"t":[{"on":"combat","fx":"unpower -1 all"}],"stat":{"spark":1}}|a coil of red cord, one end burning
+Bone Ladder|boss|Gaining 8 or more Guard at once deals 5 to the leftmost enemy. Every Shell card gives 1 less Guard.|{"t":[{"on":"guard","min":8,"fx":"hurt 5"}],"stat":{"shell_minus":1}}|a crooked ladder of whale ribs
+Thief's Almanac|boss|Your first Feed each fight gives 2 Spark and draws 2. Lose 8 maximum HP.|{"t":[{"on":"feed","lim":"combat","fx":"spark 2; draw 2"}],"pickup":{"max_hp":-8}}|a small black book held shut by a claw
+Quarter Moon|boss|Every third play in a fight, Memories included, draws 1. You draw 1 fewer each turn.|{"t":[{"on":"play","every":3,"fx":"draw 1"}],"stat":{"draw":-1}}|a thin quarter of a moon with a bite out of it

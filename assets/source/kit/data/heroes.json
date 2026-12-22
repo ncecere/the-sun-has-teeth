@@ -1,0 +1,74 @@
+[
+  {
+    "id": "breakwater",
+    "name": "Orrin, the Breakwater",
+    "hp": 72,
+    "passive": "First time each turn you reach at least 5 Guard, gain 1 Surge. Cap 4.",
+    "deck": [
+      "sounding",
+      "sounding",
+      "sounding",
+      "salt_wall",
+      "salt_wall",
+      "salt_wall",
+      "milk_tooth",
+      "rook_post",
+      "brace",
+      "riptide"
+    ]
+  },
+  {
+    "id": "mirror",
+    "name": "Sela, the Glazier",
+    "hp": 64,
+    "passive": "First time per turn you play two different suits in succession, gain 1 Facet. At end of your play phase automatically spend up to 2 Facets for 3 Guard each. Cap 6.",
+    "deck": [
+      "sounding",
+      "sounding",
+      "sounding",
+      "salt_wall",
+      "salt_wall",
+      "salt_wall",
+      "milk_tooth",
+      "rook_post",
+      "bevel",
+      "silver_lining"
+    ]
+  },
+  {
+    "id": "gardener",
+    "name": "Yew, the Grave Gardener",
+    "hp": 68,
+    "passive": "After feeding, apply 2 Briar to the donor. Briar deals its stacks to its host before enemy actions and loses 1. Cap 16 per enemy.",
+    "deck": [
+      "sounding",
+      "sounding",
+      "sounding",
+      "salt_wall",
+      "salt_wall",
+      "salt_wall",
+      "milk_tooth",
+      "rook_post",
+      "plant",
+      "mulch"
+    ]
+  },
+  {
+    "id": "astronomer",
+    "name": "Vesper, the Astronomer",
+    "hp": 62,
+    "passive": "Orbit starts at Dawn. Every play checks the current phase before effects, then advances Dawn to Noon to Dark to Dawn. Dawn gives 2 Guard, Noon adds 2 to the first direct hit and Dark draws 1 after every third Dark play this combat.",
+    "deck": [
+      "sounding",
+      "sounding",
+      "sounding",
+      "salt_wall",
+      "salt_wall",
+      "salt_wall",
+      "milk_tooth",
+      "rook_post",
+      "ephemeris",
+      "moon_hook"
+    ]
+  }
+]

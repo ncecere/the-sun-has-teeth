@@ -1,0 +1,69 @@
+# id | name | region | kind | hp | phase one | phase two | rule text
+tithe_crab|Tithe Crab|salt|normal|38|F8 S4 / F5 F6 / S6 F9||
+net_widow|Net Widow|salt|normal|32|T1 F6 / F9 / S5 F7||
+kelp_hound|Kelp Hound|salt|normal|36|F5 F5 / S7 / F12||
+ink_bailiff|Ink Bailiff|salt|normal|41|S4 T2 / F11 / F6 S5||
+splinter_ray|Splinter Ray|salt|normal|33|F8 / F5 T1 / F12||
+salt_giant|Salt Giant|salt|normal|50|S9 / F14 / F7 F6||
+longshore_judge|Longshore Judge|salt|elite|73|F9 T1 / S9 F10 / F16 F5! / F6 S4||Objection. The first Memory you play each turn gives the Judge 3 Guard. A Memory you let fade gives it 1 Power.
+keel_eater|Keel Eater|salt|elite|81|S8 F7 / F12 F6 / T2 F10 / F19||Swallowed Armor. When you end your turn, every 3 of its unspent Guard becomes 1 Power, up to 3. Its Guard is then gone.
+the_city_that_swims|The City That Swims|salt|boss|126|F9 S7 / T2 F12 / F16 F6! / S12 F9|F12 T2 / S8 F12 / F19 F7! / F7 F10|Lit Windows. Each different suit you steal lights a window. Three windows give you 8 Guard on the next reveal, once.
+the_dry_fleet|The Dry Fleet|salt|boss|118|S10 F8 / F9 F9 / T2 F10 / F18|F6! F16 / T3 S8 / F11 F10|Broadside. Every third turn, end your turn with 8 or more Guard to cancel its first unlocked Fang. This gives no Memory.
+glass_locust|Glass Locust|orchard|normal|44|F9 T1 / F8 F7 / S6 F10||
+bark_witch|Bark Witch|orchard|normal|53|T2 S9 / F16 / F10 F6||
+shard_stag|Shard Stag|orchard|normal|55|F12 S5 / F18 / F7 F10||
+pruner|Pruner|orchard|normal|58|F9 F6 / S10 T2 / F20||
+fruit_thief|Fruit Thief|orchard|normal|49|T3 F6 / F13 / S7 F11||
+soot_moth|Soot Moth|orchard|normal|47|F8 S9 / F12 T1 / F9 F9||
+glassblower|Glassblower|orchard|elite|98|F14 S9 / F13 F9 / T3 F10 / F22||Casing. Starts with 10 Guard. Break it with a hit to draw 1, once.
+granny_graft|Granny Graft|orchard|elite|106|T2 F13 / S10 F12 / F16 F8! / F19||Good Stock. Heals 4 after any turn in which she lost no HP. Three times at most.
+the_bride_of_thorns|The Bride of Thorns|orchard|boss|171|T2 F12 / F13 S12 / F19 F7! / S12 F14|F11 F13 / T3 F15 / F22 F9! / F12 S9|Ripe Fruit. Your first Memory each turn drops one of three fruit on her for 6. Fruit left at half HP becomes 4 Guard each.
+the_glasshouse_wolf|The Glasshouse Wolf|orchard|boss|160|F14 S8 / F10 F13 / S15 T3 / F24|F9! F18 / F15 T2 / S12 F15|Reflection. It copies the suit of your last play. Fang gives it 4 Guard. Shell gives you 1 Spark next turn. Star draws you 1 more next turn.
+brass_mantis|Brass Mantis|noon|normal|64|F11 F10 / S7 F14 / F21||
+starved_comet|Starved Comet|noon|normal|57|F14 T2 / F21 / F9 S12||
+gold_usher|Gold Usher|noon|normal|68|S13 T2 / F15 F8 / F22||
+dark_matron|Dark Matron|noon|normal|65|T2 F12 / F19 / F16 S8||
+page_of_suns|Page of Suns|noon|normal|60|F15 S10 / F14 T3 / F12 F9||
+lens_bearer|Lens Bearer|noon|normal|73|S14 F8 / F25 / T2 F17||
+ninefold_lion|Ninefold Lion|noon|elite|133|F13 F12 / S14 T3 / F19 F9! / F16 S8||Three Manes. Crossing 75%, 50% and 25% HP tears off a mane. Each adds 3 to its first Fang on the next reveal only.
+horizon_engine|Horizon Engine|noon|elite|122|S18 F10 / T2 F16 / F14 F14 / F25||Loose Gears. Stealing one of its Stars removes 3 of its Power.
+the_noon_regent|The Noon Regent|noon|boss|227|S12 F15 / F12 F14 / F24 F7! / T2 F17|F16 S10 / F15 F15 / F25 F9! / T3 F17|Sun Tax. From turn 2 the first card of the taxed suit costs 1 more. Pay it and his first Fang hits for 5 less. Memories are free. The order reverses below half HP.
+the_last_shadow|The Last Shadow|noon|boss|215|T3 F14 / S14 F16 / F15 F12 / F26|F11! F19 / T3 F18 / F14 F15|Mirror Pact. On even turns, play no Memory and gain 6 Guard at the end of your turn.
+the_first_hunger|The First Hunger|sun|final|258|F15 S16 / F16 T3 / F18 F11! / F25|T3 F20 / F16 F14 / F23 F10! / S16 F19|Engraved Teeth. Every second turn one of your most fed cards lights up. Play it to deal 8. Feed it to cool Hunger by 1 first.
+toll_gull|Toll Gull|market|normal|35|F7 S3 / F10 / T1 F7||
+knife_monger|Knife Monger|market|normal|37|F4 F5 / T2 S5 / F13||
+kite_eel|Kite Eel|market|normal|33|S6 F5 / F10 / F6 F6||
+barrel_saint|Barrel Saint|market|normal|48|S8 / F13 / F6 S6||
+moth_broker|Moth Broker|market|normal|36|T1 F6 / F8 S4 / F12||
+stilt_walker|Stilt Walker|market|normal|40|F11 / S5 F6 / F5 F7||
+auctioneer|The Auctioneer|market|elite|76|F8 T1 / F7 F7 / S8 F9 / F18||Going Once. Each turn he names your costliest card. It costs 1 less. If it is still in your hand when you end your turn, he gains 1 Power.
+grandfather_winch|Grandfather Winch|market|elite|84|S9 F6 / F11 F7 / F18 / T2 F9||Ratchet. Your fourth play each turn, Memories included, gives him 5 Guard.
+debt_collector|The Debt Collector|market|boss|124|F8 S8 / F7 F7 / T2 F11 / F17 F5!|F13 T2 / S9 F11 / F18 F6! / F8 F9|Interest. Each Feed adds a coin. Every third turn his first Fang gains 2 per coin, then the coins are gone.
+weather_seller|The Weather Seller|market|boss|116|T1 F9 / S9 F8 / F15 / F6 F7!|F14 S6 / T3 F9 / F20 / F9 F9|Forecast. Squall adds 2 to her Fangs and gives you 1 Spark. Fog takes 2 off them and draws you 1 less, but any card steals any move. Then a calm day.
+blot_toad|Blot Toad|marsh|normal|50|S8 F8 / F15 / T2 F9||
+crane_knight|Crane Knight|marsh|normal|52|F11 S6 / F7 F8 / F17||
+quill_boar|Quill Boar|marsh|normal|56|F17 / F8 F8 / S9 T2||
+envelope_bat|Envelope Bat|marsh|normal|45|F8 T1 / F9 F7 / F15||
+reed_ferryman|Reed Ferryman|marsh|normal|57|S10 F9 / F13 T1 / F18||
+wax_sentinel|Wax Sentinel|marsh|normal|60|S12 / F19 / F9 F8||
+postmistress|The Postmistress|marsh|elite|100|F12 T1 / S10 F11 / F9 F10! / F21||Return to Sender. Your first Memory each turn puts a Brine in your discard pile.
+drowned_librarian|Drowned Librarian|marsh|elite|104|T2 F12 / S11 F10 / F17 F7! / F20||Hush. The first time each turn you play one suit twice in a row, the Librarian gains 2 Power.
+unsent_letter|The Unsent Letter|marsh|boss|165|F13 S9 / T2 F13 / F10 F11 / F23|F17 F8! / S12 F13 / T3 F14 / F24|Unfolding. Each Star you play opens a fold. The third fold removes its Guard and deals it 10. Then it folds again.
+ink_tide|The Ink Tide|marsh|boss|175|S13 F11 / F12 F10 / T3 F12 / F22|F14 F12 / S14 F14 / F21 F8! / T3 F15|Rising Ink. Every second turn puts a Brine on top of your draw pile.
+candle_thief|Candle Thief|under|normal|58|F12 T1 / F9 F11 / F20||
+blind_cartographer|Blind Cartographer|under|normal|66|S12 F10 / F21 / T2 F15||
+star_louse|Star Louse|under|normal|62|F10 F10 / T2 S9 / F22||
+moon_calf|Moon Calf|under|normal|72|S15 / F24 / F12 F10||
+well_keeper|Well Keeper|under|normal|68|S10 F13 / F13 T2 / F20||
+coal_angel|Coal Angel|under|normal|64|T3 F11 / F16 S7 / F23||
+sleepless|The Sleepless|under|elite|128|F14 F10 / T2 F15 / S15 F13 / F25||Insomnia. Each Spark you leave unspent gives it 1 Power, up to 3 a turn.
+excavator|The Excavator|under|elite|136|S16 F11 / F20 / T3 F15 / F13 F13||Undermined. Breaking its Guard with a hit deals it 8 more, once each turn.
+upside_down_king|The Upside-Down King|under|boss|220|F16 S12 / F13 F14 / T3 F16 / F25 F8!|S16 F17 / F15 F16 / F27 / T3 F18|Inverted Court. On even turns Fang cards steal Shell tiles and Shell cards steal Fang tiles.
+mother_of_tides|The Mother of Tides|under|boss|232|S14 F14 / T2 F16 / F12 F15 / F26|F18 S12 / F14 F14 / T3 F18 / F24 F9!|Pull of the Moon. On odd turns your first Shell gives 3 more Guard. On even turns your first Fang hits for 3 more.
+# found only in ambushes: one for each region, always the first through the door
+rope_mother|The Rope Mother|salt|ambush|40|T1 F5 / F9 F3 / S6 F6||
+pocket_choir|Pocket Choir|market|ambush|38|F4 F4 / T2 F5 / F11||
+grave_hen|Grave Hen|orchard|ambush|50|S7 F8 / F7 F7 / T2 F11||
+wet_accountant|The Wet Accountant|marsh|ambush|52|T2 F8 / S9 F8 / F16||
+matchbox_king|The Matchbox King|noon|ambush|62|F12 S8 / T3 F11 / F20||
+lidless|The Lidless|under|ambush|66|F11 F9 / S11 T2 / F21||

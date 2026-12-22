@@ -1,0 +1,9 @@
+.tools/
+.godot/
+.venv/
+builds/*
+!builds/.gdignore
+*.tmp
+.DS_Store
+/tests/out/
+__pycache__/

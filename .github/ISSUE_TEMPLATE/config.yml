@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: How to install and playtest
+    url: https://github.com/ncecere/the-sun-has-teeth/blob/main/docs/PLAYTESTING.md
+    about: Downloads, first start on each system, and what to look out for.

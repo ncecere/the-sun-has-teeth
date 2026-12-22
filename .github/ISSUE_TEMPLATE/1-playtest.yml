@@ -1,0 +1,86 @@
+name: Playtest notes
+description: How a session went, from first fight to last
+title: "[Playtest] "
+labels: ["playtest"]
+body:
+  - type: markdown
+    attributes:
+      value: "Issues are public. Please leave out names, email addresses and anything else private."
+  - type: dropdown
+    id: system
+    attributes:
+      label: "System"
+      options:
+        - "Windows"
+        - "macOS"
+        - "Linux"
+        - "Steam Deck"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: "Version"
+      description: "Title screen, bottom right. Say if it was the demo."
+      placeholder: "0.1.0"
+  - type: dropdown
+    id: hero
+    attributes:
+      label: "Pilgrim"
+      options:
+        - "Orrin"
+        - "Sela"
+        - "Yew"
+        - "Vesper"
+        - "Maren"
+        - "Not in a voyage"
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: "Where"
+      description: "How far you got: region, stop, boss"
+  - type: input
+    id: seed
+    attributes:
+      label: "Seed"
+      description: "On the pause screen and the end screen. With it we can replay your voyage."
+  - type: dropdown
+    id: experience
+    attributes:
+      label: "Have you played deckbuilders before?"
+      options:
+        - "Never"
+        - "A few hours"
+        - "A lot"
+  - type: dropdown
+    id: difficulty
+    attributes:
+      label: "How hard was it?"
+      options:
+        - "Far too easy"
+        - "A little easy"
+        - "About right"
+        - "A little hard"
+        - "Far too hard"
+    validations:
+      required: true
+  - type: dropdown
+    id: again
+    attributes:
+      label: "Would you start another voyage?"
+      options:
+        - "Yes, right now"
+        - "Maybe later"
+        - "No"
+  - type: textarea
+    id: confusing
+    attributes:
+      label: "What confused you, and when?"
+  - type: textarea
+    id: notes
+    attributes:
+      label: "What stood out, good or bad?"
+    validations:
+      required: true

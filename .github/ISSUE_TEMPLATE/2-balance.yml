@@ -1,0 +1,75 @@
+name: Balance
+description: A card, relic, enemy or pilgrim that is too strong or too weak
+title: "[Balance] "
+labels: ["balance"]
+body:
+  - type: markdown
+    attributes:
+      value: "Issues are public. Please leave out names, email addresses and anything else private."
+  - type: input
+    id: thing
+    attributes:
+      label: "What is it about?"
+      description: "The card, relic, enemy, boss or pilgrim"
+    validations:
+      required: true
+  - type: dropdown
+    id: verdict
+    attributes:
+      label: "It is"
+      options:
+        - "Far too weak"
+        - "A little weak"
+        - "A little strong"
+        - "Far too strong"
+        - "Unfair or unclear"
+        - "Never worth taking"
+    validations:
+      required: true
+  - type: dropdown
+    id: hero
+    attributes:
+      label: "Pilgrim"
+      options:
+        - "Orrin"
+        - "Sela"
+        - "Yew"
+        - "Vesper"
+        - "Maren"
+        - "Not in a voyage"
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: "Where"
+      description: "Region, stop, enemy, rank"
+  - type: input
+    id: seed
+    attributes:
+      label: "Seed"
+      description: "On the pause screen and the end screen. With it we can replay your voyage."
+  - type: input
+    id: version
+    attributes:
+      label: "Version"
+      description: "Title screen, bottom right. Say if it was the demo."
+      placeholder: "0.1.0"
+  - type: dropdown
+    id: system
+    attributes:
+      label: "System"
+      options:
+        - "Windows"
+        - "macOS"
+        - "Linux"
+        - "Steam Deck"
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: "What happened?"
+      description: "Numbers help: HP before and after, turns, what was in your deck."
+    validations:
+      required: true

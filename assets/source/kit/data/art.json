@@ -1,0 +1,145 @@
+[
+  {
+    "path": "art/01-cover.png",
+    "size": [
+      1672,
+      941
+    ],
+    "alpha": false,
+    "sha256": "846f6ef56568df49cdfb46a9035e773534a7cb635e7eacb6b836199a6ab6cac4",
+    "origin": "OpenAI image generation, December 21 2026",
+    "review": "Concept or prototype. Pending final art and commercial review."
+  },
+  {
+    "path": "art/02-pilgrims.png",
+    "size": [
+      1774,
+      887
+    ],
+    "alpha": false,
+    "sha256": "3dc6783473a276de12853c494b80a1317040ba61af7f0142f27d179529c61af9",
+    "origin": "OpenAI image generation, December 21 2026",
+    "review": "Concept or prototype. Pending final art and commercial review."
+  },
+  {
+    "path": "art/03-salt-stage.png",
+    "size": [
+      1672,
+      941
+    ],
+    "alpha": false,
+    "sha256": "0a36c866a6adff1542f7b27fd48dc78c10bb17d109f85ce37bfbbbfbd14bb8d6",
+    "origin": "OpenAI image generation, December 21 2026",
+    "review": "Concept or prototype. Pending final art and commercial review."
+  },
+  {
+    "path": "art/04-breakwater.png",
+    "size": [
+      1536,
+      1024
+    ],
+    "alpha": true,
+    "sha256": "43354415c4046f246a44332f7afc53bd67890bd4d7e5a56234af4cba440aa63f",
+    "origin": "OpenAI image generation, December 21 2026",
+    "review": "Concept or prototype. Pending final art and commercial review."
+  },
+  {
+    "path": "art/05-tithe-crab.png",
+    "size": [
+      1536,
+      1024
+    ],
+    "alpha": true,
+    "sha256": "5a5090ae21eaf60f2c45481b8545ab27d44da7031eb8f6a69714b4f8aa2f05b9",
+    "origin": "OpenAI image generation, December 21 2026",
+    "review": "Concept or prototype. Pending final art and commercial review."
+  },
+  {
+    "path": "art/06-card-art.png",
+    "size": [
+      1254,
+      1254
+    ],
+    "alpha": false,
+    "sha256": "6b028f859c0db30d9096a059cdb10bb92bcdbbe11df1d57c489e1d8e4e1564a1",
+    "origin": "OpenAI image generation, December 21 2026",
+    "review": "Concept or prototype. Pending final art and commercial review."
+  },
+  {
+    "path": "art/07-leviathan.png",
+    "size": [
+      1685,
+      933
+    ],
+    "alpha": true,
+    "sha256": "feab684b3ef7e1e3e38a2d52c9b22aebaabca012f01581cda1afd918dc5251e3",
+    "origin": "OpenAI image generation, December 21 2026",
+    "review": "Concept or prototype. Pending final art and commercial review."
+  },
+  {
+    "path": "art/08-mirror.png",
+    "size": [
+      1024,
+      1536
+    ],
+    "alpha": true,
+    "sha256": "a5eaa0a6c32e70d47b5d0b3d8f331f6aaf09d45824195f63c650bf61404bca42",
+    "origin": "OpenAI image generation, December 21 2026",
+    "review": "Concept or prototype. Pending final art and commercial review."
+  },
+  {
+    "path": "art/09-gardener.png",
+    "size": [
+      1203,
+      1307
+    ],
+    "alpha": true,
+    "sha256": "f3f7e5f2375dda6a05d74d60c5b978fc3745cdb44d5b7b12ac02c8968f15c57e",
+    "origin": "OpenAI image generation, December 21 2026",
+    "review": "Concept or prototype. Pending final art and commercial review."
+  },
+  {
+    "path": "art/10-astronomer.png",
+    "size": [
+      1024,
+      1536
+    ],
+    "alpha": true,
+    "sha256": "b56e71aab6596037eac727f11e3ca493cd09983de06377e4c46148a5117820e5",
+    "origin": "OpenAI image generation, December 21 2026",
+    "review": "Concept or prototype. Pending final art and commercial review."
+  },
+  {
+    "path": "art/11-orchard-stage.png",
+    "size": [
+      1672,
+      941
+    ],
+    "alpha": false,
+    "sha256": "2b5df4cb81737c05f02bcbae1c70271807ff8130661874cad0f1559f4d3aaa65",
+    "origin": "OpenAI image generation, December 21 2026",
+    "review": "Concept or prototype. Pending final art and commercial review."
+  },
+  {
+    "path": "art/12-noon-stage.png",
+    "size": [
+      1672,
+      941
+    ],
+    "alpha": false,
+    "sha256": "6a27c3da96e907bb3a7d62d76fcf2e544e66088afce87213de9495807a2dc73c",
+    "origin": "OpenAI image generation, December 21 2026",
+    "review": "Concept or prototype. Pending final art and commercial review."
+  },
+  {
+    "path": "art/13-treasures.png",
+    "size": [
+      1254,
+      1254
+    ],
+    "alpha": true,
+    "sha256": "f14874b869bedac4c47d8ab91ec41fd99f3b811944f54e97728dbece7475e941",
+    "origin": "OpenAI image generation, December 21 2026",
+    "review": "Concept or prototype. Pending final art and commercial review."
+  }
+]

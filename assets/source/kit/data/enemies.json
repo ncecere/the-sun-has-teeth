@@ -1,0 +1,856 @@
+[
+  {
+    "id": "tithe_crab",
+    "name": "Tithe Crab",
+    "region": "Salt Roads",
+    "kind": "normal",
+    "hp": 38,
+    "patterns": [
+      [
+        [
+          "F8",
+          "S4"
+        ],
+        [
+          "F5",
+          "F6"
+        ],
+        [
+          "S6",
+          "F9"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "net_widow",
+    "name": "Net Widow",
+    "region": "Salt Roads",
+    "kind": "normal",
+    "hp": 32,
+    "patterns": [
+      [
+        [
+          "T1",
+          "F6"
+        ],
+        [
+          "F9"
+        ],
+        [
+          "S5",
+          "F7"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "kelp_hound",
+    "name": "Kelp Hound",
+    "region": "Salt Roads",
+    "kind": "normal",
+    "hp": 36,
+    "patterns": [
+      [
+        [
+          "F5",
+          "F5"
+        ],
+        [
+          "S7"
+        ],
+        [
+          "F12"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "ink_bailiff",
+    "name": "Ink Bailiff",
+    "region": "Salt Roads",
+    "kind": "normal",
+    "hp": 41,
+    "patterns": [
+      [
+        [
+          "S4",
+          "T2"
+        ],
+        [
+          "F11"
+        ],
+        [
+          "F6",
+          "S5"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "splinter_ray",
+    "name": "Splinter Ray",
+    "region": "Salt Roads",
+    "kind": "normal",
+    "hp": 33,
+    "patterns": [
+      [
+        [
+          "F8"
+        ],
+        [
+          "F5",
+          "T1"
+        ],
+        [
+          "F12"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "salt_giant",
+    "name": "Salt Giant",
+    "region": "Salt Roads",
+    "kind": "normal",
+    "hp": 50,
+    "patterns": [
+      [
+        [
+          "S9"
+        ],
+        [
+          "F14"
+        ],
+        [
+          "F7",
+          "F6"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "longshore_judge",
+    "name": "Longshore Judge",
+    "region": "Salt Roads",
+    "kind": "elite",
+    "hp": 73,
+    "patterns": [
+      [
+        [
+          "F9",
+          "T1"
+        ],
+        [
+          "S9",
+          "F10"
+        ],
+        [
+          "F16",
+          "F5!"
+        ],
+        [
+          "F6",
+          "S4"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "keel_eater",
+    "name": "Keel Eater",
+    "region": "Salt Roads",
+    "kind": "elite",
+    "hp": 81,
+    "patterns": [
+      [
+        [
+          "S8",
+          "F7"
+        ],
+        [
+          "F12",
+          "F6"
+        ],
+        [
+          "T2",
+          "F10"
+        ],
+        [
+          "F19"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "the_city_that_swims",
+    "name": "The City That Swims",
+    "region": "Salt Roads",
+    "kind": "boss",
+    "hp": 126,
+    "patterns": [
+      [
+        [
+          "F9",
+          "S7"
+        ],
+        [
+          "T2",
+          "F12"
+        ],
+        [
+          "F16",
+          "F6!"
+        ],
+        [
+          "S12",
+          "F9"
+        ]
+      ],
+      [
+        [
+          "F12",
+          "T2"
+        ],
+        [
+          "S8",
+          "F12"
+        ],
+        [
+          "F19",
+          "F7!"
+        ],
+        [
+          "F7",
+          "F10"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "the_dry_fleet",
+    "name": "The Dry Fleet",
+    "region": "Salt Roads",
+    "kind": "boss",
+    "hp": 118,
+    "patterns": [
+      [
+        [
+          "S10",
+          "F8"
+        ],
+        [
+          "F9",
+          "F9"
+        ],
+        [
+          "T2",
+          "F10"
+        ],
+        [
+          "F18"
+        ]
+      ],
+      [
+        [
+          "F6!",
+          "F16"
+        ],
+        [
+          "T3",
+          "S8"
+        ],
+        [
+          "F11",
+          "F10"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "glass_locust",
+    "name": "Glass Locust",
+    "region": "Orchard of Glass",
+    "kind": "normal",
+    "hp": 44,
+    "patterns": [
+      [
+        [
+          "F9",
+          "T1"
+        ],
+        [
+          "F8",
+          "F7"
+        ],
+        [
+          "S6",
+          "F10"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "bark_witch",
+    "name": "Bark Witch",
+    "region": "Orchard of Glass",
+    "kind": "normal",
+    "hp": 53,
+    "patterns": [
+      [
+        [
+          "T2",
+          "S9"
+        ],
+        [
+          "F16"
+        ],
+        [
+          "F10",
+          "F6"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "shard_stag",
+    "name": "Shard Stag",
+    "region": "Orchard of Glass",
+    "kind": "normal",
+    "hp": 55,
+    "patterns": [
+      [
+        [
+          "F12",
+          "S5"
+        ],
+        [
+          "F18"
+        ],
+        [
+          "F7",
+          "F10"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "pruner",
+    "name": "Pruner",
+    "region": "Orchard of Glass",
+    "kind": "normal",
+    "hp": 58,
+    "patterns": [
+      [
+        [
+          "F9",
+          "F6"
+        ],
+        [
+          "S10",
+          "T2"
+        ],
+        [
+          "F20"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "fruit_thief",
+    "name": "Fruit Thief",
+    "region": "Orchard of Glass",
+    "kind": "normal",
+    "hp": 49,
+    "patterns": [
+      [
+        [
+          "T3",
+          "F6"
+        ],
+        [
+          "F13"
+        ],
+        [
+          "S7",
+          "F11"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "soot_moth",
+    "name": "Soot Moth",
+    "region": "Orchard of Glass",
+    "kind": "normal",
+    "hp": 47,
+    "patterns": [
+      [
+        [
+          "F8",
+          "S9"
+        ],
+        [
+          "F12",
+          "T1"
+        ],
+        [
+          "F9",
+          "F9"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "glassblower",
+    "name": "Glassblower",
+    "region": "Orchard of Glass",
+    "kind": "elite",
+    "hp": 98,
+    "patterns": [
+      [
+        [
+          "F14",
+          "S9"
+        ],
+        [
+          "F13",
+          "F9"
+        ],
+        [
+          "T3",
+          "F10"
+        ],
+        [
+          "F22"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "granny_graft",
+    "name": "Granny Graft",
+    "region": "Orchard of Glass",
+    "kind": "elite",
+    "hp": 106,
+    "patterns": [
+      [
+        [
+          "T2",
+          "F13"
+        ],
+        [
+          "S10",
+          "F12"
+        ],
+        [
+          "F16",
+          "F8!"
+        ],
+        [
+          "F19"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "the_bride_of_thorns",
+    "name": "The Bride of Thorns",
+    "region": "Orchard of Glass",
+    "kind": "boss",
+    "hp": 171,
+    "patterns": [
+      [
+        [
+          "T2",
+          "F12"
+        ],
+        [
+          "F13",
+          "S12"
+        ],
+        [
+          "F19",
+          "F7!"
+        ],
+        [
+          "S12",
+          "F14"
+        ]
+      ],
+      [
+        [
+          "F11",
+          "F13"
+        ],
+        [
+          "T3",
+          "F15"
+        ],
+        [
+          "F22",
+          "F9!"
+        ],
+        [
+          "F12",
+          "S9"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "the_glasshouse_wolf",
+    "name": "The Glasshouse Wolf",
+    "region": "Orchard of Glass",
+    "kind": "boss",
+    "hp": 160,
+    "patterns": [
+      [
+        [
+          "F14",
+          "S8"
+        ],
+        [
+          "F10",
+          "F13"
+        ],
+        [
+          "S15",
+          "T3"
+        ],
+        [
+          "F24"
+        ]
+      ],
+      [
+        [
+          "F9!",
+          "F18"
+        ],
+        [
+          "F15",
+          "T2"
+        ],
+        [
+          "S12",
+          "F15"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "brass_mantis",
+    "name": "Brass Mantis",
+    "region": "Palace of Noon",
+    "kind": "normal",
+    "hp": 64,
+    "patterns": [
+      [
+        [
+          "F11",
+          "F10"
+        ],
+        [
+          "S7",
+          "F14"
+        ],
+        [
+          "F21"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "starved_comet",
+    "name": "Starved Comet",
+    "region": "Palace of Noon",
+    "kind": "normal",
+    "hp": 57,
+    "patterns": [
+      [
+        [
+          "F14",
+          "T2"
+        ],
+        [
+          "F21"
+        ],
+        [
+          "F9",
+          "S12"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "gold_usher",
+    "name": "Gold Usher",
+    "region": "Palace of Noon",
+    "kind": "normal",
+    "hp": 68,
+    "patterns": [
+      [
+        [
+          "S13",
+          "T2"
+        ],
+        [
+          "F15",
+          "F8"
+        ],
+        [
+          "F22"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "dark_matron",
+    "name": "Dark Matron",
+    "region": "Palace of Noon",
+    "kind": "normal",
+    "hp": 65,
+    "patterns": [
+      [
+        [
+          "T2",
+          "F12"
+        ],
+        [
+          "F19"
+        ],
+        [
+          "F16",
+          "S8"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "page_of_suns",
+    "name": "Page of Suns",
+    "region": "Palace of Noon",
+    "kind": "normal",
+    "hp": 60,
+    "patterns": [
+      [
+        [
+          "F15",
+          "S10"
+        ],
+        [
+          "F14",
+          "T3"
+        ],
+        [
+          "F12",
+          "F9"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "lens_bearer",
+    "name": "Lens Bearer",
+    "region": "Palace of Noon",
+    "kind": "normal",
+    "hp": 73,
+    "patterns": [
+      [
+        [
+          "S14",
+          "F8"
+        ],
+        [
+          "F25"
+        ],
+        [
+          "T2",
+          "F17"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "ninefold_lion",
+    "name": "Ninefold Lion",
+    "region": "Palace of Noon",
+    "kind": "elite",
+    "hp": 133,
+    "patterns": [
+      [
+        [
+          "F13",
+          "F12"
+        ],
+        [
+          "S14",
+          "T3"
+        ],
+        [
+          "F19",
+          "F9!"
+        ],
+        [
+          "F16",
+          "S8"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "horizon_engine",
+    "name": "Horizon Engine",
+    "region": "Palace of Noon",
+    "kind": "elite",
+    "hp": 122,
+    "patterns": [
+      [
+        [
+          "S18",
+          "F10"
+        ],
+        [
+          "T2",
+          "F16"
+        ],
+        [
+          "F14",
+          "F14"
+        ],
+        [
+          "F25"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "the_noon_regent",
+    "name": "The Noon Regent",
+    "region": "Palace of Noon",
+    "kind": "boss",
+    "hp": 227,
+    "patterns": [
+      [
+        [
+          "S12",
+          "F15"
+        ],
+        [
+          "F12",
+          "F14"
+        ],
+        [
+          "F24",
+          "F7!"
+        ],
+        [
+          "T2",
+          "F17"
+        ]
+      ],
+      [
+        [
+          "F16",
+          "S10"
+        ],
+        [
+          "F15",
+          "F15"
+        ],
+        [
+          "F25",
+          "F9!"
+        ],
+        [
+          "T3",
+          "F17"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "the_last_shadow",
+    "name": "The Last Shadow",
+    "region": "Palace of Noon",
+    "kind": "boss",
+    "hp": 215,
+    "patterns": [
+      [
+        [
+          "T3",
+          "F14"
+        ],
+        [
+          "S14",
+          "F16"
+        ],
+        [
+          "F15",
+          "F12"
+        ],
+        [
+          "F26"
+        ]
+      ],
+      [
+        [
+          "F11!",
+          "F19"
+        ],
+        [
+          "T3",
+          "F18"
+        ],
+        [
+          "F14",
+          "F15"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "the_first_hunger",
+    "name": "The First Hunger",
+    "region": "Inside the Sun",
+    "kind": "final",
+    "hp": 258,
+    "patterns": [
+      [
+        [
+          "F15",
+          "S16"
+        ],
+        [
+          "F16",
+          "T3"
+        ],
+        [
+          "F18",
+          "F11!"
+        ],
+        [
+          "F25"
+        ]
+      ],
+      [
+        [
+          "T3",
+          "F20"
+        ],
+        [
+          "F16",
+          "F14"
+        ],
+        [
+          "F23",
+          "F10!"
+        ],
+        [
+          "S16",
+          "F19"
+        ]
+      ]
+    ]
+  }
+]

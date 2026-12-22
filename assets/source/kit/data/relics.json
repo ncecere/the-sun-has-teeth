@@ -1,0 +1,98 @@
+[
+  {
+    "id": "relic_00",
+    "name": "Whalebone Point",
+    "effect": "First Fang played per combat deals 4 more on its first hit.",
+    "prototype_cell": 0
+  },
+  {
+    "id": "relic_01",
+    "name": "Borrowed Claw",
+    "effect": "After playing a Shell Memory deal 5 to the leftmost living enemy.",
+    "prototype_cell": 1
+  },
+  {
+    "id": "relic_02",
+    "name": "Widow’s Penny",
+    "effect": "Gain 7 extra gold after a normal encounter.",
+    "prototype_cell": 2
+  },
+  {
+    "id": "relic_03",
+    "name": "Red Thread",
+    "effect": "Start combat with 4 Guard after the initial reset.",
+    "prototype_cell": 3
+  },
+  {
+    "id": "relic_04",
+    "name": "Untrue Knife",
+    "effect": "First time each combat you play your third card in a turn, draw 2.",
+    "prototype_cell": 4
+  },
+  {
+    "id": "relic_05",
+    "name": "Small Moon",
+    "effect": "First time each combat you would gain at least 8 Guard at once, gain 4 more.",
+    "prototype_cell": 5
+  },
+  {
+    "id": "relic_06",
+    "name": "Gilded Seed",
+    "effect": "At a refuge, upgrading a card also heals 3 HP.",
+    "prototype_cell": 6
+  },
+  {
+    "id": "relic_07",
+    "name": "Midsummer",
+    "effect": "Heal 3 HP after an elite victory.",
+    "prototype_cell": 7
+  },
+  {
+    "id": "relic_08",
+    "name": "Lopsided Sky",
+    "effect": "First Star played each combat gives 1 Spark after resolution.",
+    "prototype_cell": 8
+  },
+  {
+    "id": "relic_09",
+    "name": "Cold North",
+    "effect": "Draw one extra card on turn 2.",
+    "prototype_cell": 9
+  },
+  {
+    "id": "relic_10",
+    "name": "Shed Tooth",
+    "effect": "First third-feed penalty each region is reduced by 3 HP.",
+    "prototype_cell": 10
+  },
+  {
+    "id": "relic_11",
+    "name": "Letter Home",
+    "effect": "Once per region take one additional card from the same reward offer.",
+    "prototype_cell": 11
+  },
+  {
+    "id": "relic_12",
+    "name": "Pickpocket",
+    "effect": "After playing your first Fang Memory each combat, draw 1.",
+    "prototype_cell": 12
+  },
+  {
+    "id": "relic_13",
+    "name": "Green Flash",
+    "effect": "First time you skip a draft each region, remove a card for free if legal.",
+    "prototype_cell": 13
+  },
+  {
+    "id": "relic_14",
+    "name": "The Red Wreath",
+    "effect": "At combat start lose 2 HP, stopping at 1. Gain 1 extra Spark on turns 1 and 2.",
+    "prototype_cell": 14
+  },
+  {
+    "id": "relic_15",
+    "name": "Salt Heart",
+    "effect": "First hit to your HP each combat is reduced by 4 after Guard.",
+    "prototype_cell": 15
+  }
+]

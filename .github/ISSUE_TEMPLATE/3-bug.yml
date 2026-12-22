@@ -1,0 +1,76 @@
+name: Something is broken
+description: A crash, a wrong number, or a picture or sound that is not right
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: "Issues are public. Please leave out names, email addresses and anything else private."
+  - type: dropdown
+    id: kind
+    attributes:
+      label: "What kind?"
+      options:
+        - "Crash or freeze"
+        - "Wrong rule or number"
+        - "Picture or text"
+        - "Sound or music"
+        - "Saves"
+        - "Controls"
+        - "Slow"
+        - "Will not install or start"
+    validations:
+      required: true
+  - type: dropdown
+    id: system
+    attributes:
+      label: "System"
+      options:
+        - "Windows"
+        - "macOS"
+        - "Linux"
+        - "Steam Deck"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: "Version"
+      description: "Title screen, bottom right. Say if it was the demo."
+      placeholder: "0.1.0"
+  - type: dropdown
+    id: hero
+    attributes:
+      label: "Pilgrim"
+      options:
+        - "Orrin"
+        - "Sela"
+        - "Yew"
+        - "Vesper"
+        - "Maren"
+        - "Not in a voyage"
+  - type: input
+    id: where
+    attributes:
+      label: "Where"
+      description: "Screen or fight"
+  - type: input
+    id: seed
+    attributes:
+      label: "Seed"
+      description: "On the pause screen and the end screen. With it we can replay your voyage."
+  - type: textarea
+    id: notes
+    attributes:
+      label: "What happened, and what did you expect?"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: "How can we make it happen again?"
+  - type: textarea
+    id: log
+    attributes:
+      label: "Log or picture"
+      description: "The newest file in the logs folder beside your saves. Look through it first, as it can contain your user name."

@@ -1,0 +1,4 @@
+{"id":"trailer","name":"Trailer opening","hero":"breakwater","hp":4,"hunger":0,"first":3,"turns":2,
+ "foes":[{"id":"the_city_that_swims","hp":20,"max":138,"phase":1,"row":2}],
+ "hand":["sounding","salt_wall","brace","riptide","milk_tooth"],"draw":["sounding","salt_wall","rook_post","sounding","salt_wall"],
+ "solution":[{"t":"feed","iid":"1","eid":0,"ord":0},{"t":"play","iid":"2","target":-1},{"t":"play","iid":"3","target":-1},{"t":"end"},{"t":"mem","target":0},{"t":"play","iid":"6","target":0}]}

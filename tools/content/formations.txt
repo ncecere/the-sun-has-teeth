@@ -1,0 +1,60 @@
+# region | foes, left to right | bond (see BONDS in db.gd), or nothing
+# The first one acts first and stands in front.
+salt | salt_giant net_widow | front
+salt | tithe_crab kelp_hound | nerve
+salt | ink_bailiff net_widow | cover
+salt | kelp_hound splinter_ray | avenge
+salt | tithe_crab salt_giant | lean
+salt | ink_bailiff splinter_ray | slight
+salt | net_widow kelp_hound | rope
+market | barrel_saint moth_broker | lean
+market | toll_gull stilt_walker | slight
+market | knife_monger kite_eel | front
+market | barrel_saint knife_monger | nerve
+market | toll_gull moth_broker | nerve
+market | kite_eel stilt_walker | rope
+market | toll_gull knife_monger | avenge
+orchard | bark_witch fruit_thief | avenge
+orchard | shard_stag glass_locust | front
+orchard | pruner bark_witch | lean
+orchard | soot_moth fruit_thief | rope
+orchard | pruner shard_stag | rope
+orchard | glass_locust soot_moth | nerve
+orchard | fruit_thief pruner | cover
+orchard | glass_locust fruit_thief soot_moth | rope
+orchard | bark_witch pruner glass_locust | lean
+orchard | shard_stag soot_moth fruit_thief | rope
+orchard | pruner glass_locust soot_moth | rope
+marsh | crane_knight wax_sentinel | front
+marsh | blot_toad envelope_bat | rope
+marsh | blot_toad quill_boar | lean
+marsh | reed_ferryman envelope_bat | nerve
+marsh | reed_ferryman crane_knight | cover
+marsh | quill_boar wax_sentinel | rope
+marsh | reed_ferryman wax_sentinel | lean
+marsh | blot_toad envelope_bat crane_knight | rope
+marsh | quill_boar blot_toad envelope_bat | nerve
+marsh | crane_knight envelope_bat wax_sentinel | front
+marsh | reed_ferryman blot_toad quill_boar | lean
+noon | gold_usher page_of_suns | front
+noon | starved_comet dark_matron | rope
+noon | lens_bearer gold_usher | lean
+noon | brass_mantis dark_matron | slight
+noon | page_of_suns brass_mantis | avenge
+noon | lens_bearer starved_comet | rope
+noon | dark_matron page_of_suns | nerve
+noon | dark_matron page_of_suns starved_comet | rope
+noon | brass_mantis gold_usher page_of_suns | nerve
+noon | lens_bearer dark_matron brass_mantis | rope
+noon | gold_usher page_of_suns starved_comet | rope
+under | moon_calf candle_thief | rope
+under | coal_angel star_louse | cover
+under | well_keeper blind_cartographer | lean
+under | candle_thief coal_angel | rope
+under | star_louse moon_calf | nerve
+under | blind_cartographer star_louse | nerve
+under | well_keeper coal_angel | slight
+under | candle_thief star_louse blind_cartographer | rope
+under | coal_angel well_keeper candle_thief | rope
+under | moon_calf star_louse coal_angel | front
+under | blind_cartographer well_keeper star_louse | nerve
