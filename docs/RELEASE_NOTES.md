@@ -12,4 +12,4 @@ Something to say? [Playtest notes](https://github.com/ncecere/the-sun-has-teeth/
 
 - The demo has two pilgrims and one region; its logbook can be brought into the full game once
 - English only
-- Known: the music and the effects can crowd each other. The next build works on it
+- New here: calmer music, one tune at a time, and effects that give way to each other. Tell us if anything still clashes

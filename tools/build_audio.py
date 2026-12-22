@@ -34,26 +34,25 @@ def saw(fr,harm=14,roll=1.25):
 def bow(m,d,vib=.004,bright=900,seed=0):
     t=T(d); r=rng('b',seed,m); drift=lp(r.normal(size=t.size),4)*.9; fr=f(m)*(1+vib*np.sin(2*np.pi*5.1*t+r.random()*6)*np.clip(t*2,0,1)+.0015*drift)
     x=lp(saw(fr,20,1.1),bright)+bp(r.normal(size=t.size),700,2600)*.035
-    return x*env(t.size,.22,min(.5,d*.45))*.55
+    return x*env(t.size,min(.22,.03+d*.09),min(.5,d*.45))*.55     # a short note speaks at once, a long one swells
 def reed(m,d,breath=.13,seed=0):
-    t=T(d); r=rng('e',seed,m); fr=f(m)*(1-.012*np.exp(-t*18)+.0045*np.sin(2*np.pi*4.6*t)*np.clip((t-.25)*2,0,1)); ph=2*np.pi*np.cumsum(fr)/SR
-    x=np.sin(ph)+.42*np.sin(3*ph)+.2*np.sin(5*ph)+.12*np.sin(2*ph)+.07*np.sin(7*ph); x=np.tanh(x*1.1)
+    t=T(d); r=rng('e',seed,m); fr=f(m)*(1-.005*np.exp(-t*22)+.0035*np.sin(2*np.pi*4.6*t)*np.clip((t-.25)*2,0,1)); ph=2*np.pi*np.cumsum(fr)/SR
+    x=np.sin(ph)+.30*np.sin(3*ph)+.10*np.sin(5*ph)+.16*np.sin(2*ph)+.03*np.sin(7*ph); x=np.tanh(x*.9)
     x=x*(1+.05*lp(r.normal(size=t.size),12)*8)+bp(r.normal(size=t.size),f(m)*1.2,min(9000,f(m)*7))*breath*2.2
     return x*env(t.size,.07,min(.28,d*.4))*.42
 def pluck(m,d=.9,mute=.5,seed=0):
-    n=int(SR*d); p=max(2,int(SR/f(m))); r=rng('p',seed,m); buf=lp(r.uniform(-1,1,p*3),2600)[-p:]; out=np.zeros(n+p); out[:p]=buf
-    # vectorised per period
-    prev=buf; i=p; dec=.996-.03*mute
-    while i<n:
-        cur=dec*.5*(prev+np.roll(prev,1)); out[i:i+p]=cur[:max(0,min(p,out.size-i))]; prev=cur; i+=p
-    x=out[:n]; t=T(d)[:n]; return x*np.exp(-t*(1.5+4*mute))*env(n,.002,.08)*1.5
+    """Gut string: partials that die the faster the higher they are, so it is in tune at any pitch, and a brush of the finger."""
+    t=T(d); r=rng('p',seed,m); fr=f(m); y=np.zeros(t.size)
+    for k in range(1,int(min(16,3800/fr))+1): y+=np.sin(2*np.pi*fr*k*t+r.random()*.6)*np.abs(np.sin(np.pi*k*.21))/k**1.1*np.exp(-t*(1.3+3.2*mute+k*(.9+1.1*mute)))
+    y+=bp(r.normal(size=t.size),fr*2,min(6000,fr*9))*np.exp(-t*70)*.12
+    return y*env(t.size,.003,.08)*1.1
 def voice(m,d,vowel=0,seed=0):
     t=T(d); r=rng('v',seed,m); y=np.zeros(t.size)
     for k in range(4):
-        fr=f(m)*(1+(r.random()-.5)*.012+.006*np.sin(2*np.pi*(4.4+r.random())*t+r.random()*6)); y+=saw(fr,26,.95)
+        fr=f(m)*(1+(r.random()-.5)*.007+.004*np.sin(2*np.pi*(4.4+r.random())*t+r.random()*6)); y+=saw(fr,26,.95)
     fm=[(560,.9),(880,.6),(2500,.18)] if vowel==0 else [(360,.9),(640,.6),(2300,.12)]
     x=sum(g*bp(y,c*.86,c*1.16,1) for c,g in fm)+bp(r.normal(size=t.size),400,1800)*.03
-    return x*env(t.size,.45,min(.9,d*.45))*.32
+    return x*env(t.size,min(.45,.05+d*.12),min(.9,d*.45))*.32
 def trem(m,d,rate=9,seed=0):
     x=bow(m,d,.003,1700,seed); t=T(d)[:x.size]; return x*(.55+.45*np.abs(np.sin(np.pi*rate*t)))
 def creak(d=1.6,seed=0):
@@ -77,7 +76,7 @@ class Mix:
             for a in range(0,len(tail),s.n): q=tail[a:a+s.n]; body[:len(q)]+=q
             w=body
         else: w=w[:s.n]
-        x=s.dry+w; x=np.tanh(x*gain); return x
+        x=s.dry+w; x=np.tanh(x*gain/max(1,np.abs(x).max()*.9)); return x     # a full mix is turned down, not crushed
 def write(name,x,peak=.72):
     p=O/f'{name}.ogg'; p.parent.mkdir(parents=True,exist_ok=True); m=np.abs(x).max(); x=x*(peak/m) if m>peak else x
     with sf.SoundFile(p,'w',SR,x.shape[1] if x.ndim>1 else 1,format='OGG',subtype='VORBIS',compression_level=.72 if 'music' in name else .5) as h:
@@ -97,24 +96,31 @@ def level(x,db,peak=.8):
 # --- songs ---------------------------------------------------------------
 # root = tonic midi, mode = scale steps, prog = bass degrees per bar over 16 bars
 MODES=dict(phr=[0,1,3,5,7,8,10],dor=[0,2,3,5,7,9,10],aeo=[0,2,3,5,7,8,10],lyd=[0,2,4,6,7,9,11],loc=[0,1,3,5,6,8,10])
+# Two bars to a chord, and every part of a region reads the same list, so nothing sounds over another part's harmony. No chord here has a cramped fifth.
 SONGS=dict(
- salt=dict(bpm=78,root=50,mode='aeo',prog=[0,0,5,5,3,3,4,4,0,0,5,6,3,2,1,4],lead='reed',amb='creak',feel='sway'),
- market=dict(bpm=92,root=52,mode='dor',prog=[0,3,0,3,4,3,0,6,0,3,0,3,5,4,3,4],lead='pluck',amb='wind',feel='skip'),
- orchard=dict(bpm=96,root=48,mode='lyd',prog=[0,0,1,1,4,4,3,1,0,0,1,1,5,4,3,4],lead='pluck',amb='leaves',feel='waltzish'),
- marsh=dict(bpm=66,root=47,mode='dor',prog=[0,0,3,3,6,6,4,4,0,0,3,3,5,5,4,4],lead='viola',amb='rain',feel='slow'),
- noon=dict(bpm=112,root=45,mode='phr',prog=[0,0,1,1,0,0,5,4,0,0,1,1,3,3,1,4],lead='voice',amb='hum',feel='march'),
- under=dict(bpm=72,root=43,mode='loc',prog=[0,0,5,5,1,1,3,3,0,0,5,5,6,6,1,4],lead='viola',amb='cave',feel='slow'),
- sun=dict(bpm=120,root=41,mode='phr',prog=[0,1,0,1,3,1,5,4,0,1,0,1,3,4,5,1],lead='voice',amb='fire',feel='march'))
-CELL=[(0,3,1.5),(1.5,0,1.0),(2.5,1,.5),(3.0,2,1.0)]     # falling fourth, two climbing steps (scale degrees over the bar root)
-# the answer: bars 17 to 32, another harmony, a second voice for the tune, and a rest before the turn home
-SECOND=dict(salt=[3,3,0,0,4,4,5,5,3,3,1,1,4,2,4,4],market=[4,4,3,3,1,1,4,4,6,6,3,3,1,4,3,4],orchard=[3,3,4,4,2,2,5,5,3,3,1,1,4,4,1,4],marsh=[5,5,3,3,0,0,4,4,5,5,1,1,3,3,4,4],noon=[3,3,1,1,5,5,4,4,3,3,1,1,0,5,1,4],under=[6,6,5,5,3,3,1,1,6,6,2,2,5,5,1,4],sun=[3,3,1,1,5,5,4,4,3,5,1,4,0,1,3,4])
+ salt=dict(bpm=76,root=50,mode='aeo',prog=[0,5,3,4,0,5,2,4],lead='reed',amb='creak',feel='sway'),
+ market=dict(bpm=90,root=52,mode='dor',prog=[0,3,0,3,4,3,6,4],lead='pluck',amb='wind',feel='skip'),
+ orchard=dict(bpm=88,root=48,mode='lyd',prog=[0,1,4,1,0,1,5,4],lead='pluck',amb='leaves',feel='waltzish'),
+ marsh=dict(bpm=66,root=47,mode='dor',prog=[0,3,6,4,0,3,2,4],lead='viola',amb='rain',feel='slow'),
+ noon=dict(bpm=104,root=45,mode='phr',prog=[0,1,0,5,0,1,3,1],lead='voice',amb='hum',feel='march'),
+ under=dict(bpm=70,root=43,mode='aeo',prog=[0,5,0,3,0,5,6,4],lead='viola',amb='cave',feel='slow'),
+ sun=dict(bpm=112,root=41,mode='phr',prog=[0,1,0,1,3,1,5,1],lead='voice',amb='fire',feel='march'))
+# the answer: bars 17 to 32, another harmony and a second voice for the tune
+SECOND=dict(salt=[3,0,5,4,3,0,6,4],market=[3,0,6,4,3,0,3,4],orchard=[5,4,2,1,5,4,1,4],marsh=[2,3,0,4,2,3,6,4],noon=[3,1,5,6,3,1,0,1],under=[5,3,0,4,5,3,6,4],sun=[5,1,3,0,5,6,3,1])
 OTHER=dict(salt='viola',market='reed',orchard='voice',marsh='reed',noon='viola',under='reed',sun='viola')
-CELL2=[(0,2,2.0),(2,4,.75),(2.75,3,.75),(3.5,1,.5)]
+CELL=[(0,7,1.5),(1.5,4,1.0),(2.5,5,.5),(3.0,6,1.0)]     # falling fourth, two climbing steps (scale degrees over the bar root)
+CELL2=[(0,2,2.0),(2,4,1.0),(3.0,3,1.0)]
+# the tune in phrases of four bars: say it, hold it, answer over the next chord, breathe
+PHRASE=[[CELL,[(0,7,3.0)],[(0,4,1.5),(1.5,3,.5),(2,2,2.0)],[(0,0,2.5)]],
+        [CELL,[(0,7,1.0),(1,8,.5),(1.5,9,2.0)],[(0,7,1.5),(1.5,5,.5),(2,4,2.0)],[]],
+        [CELL2,[(0,2,3.0)],[(0,4,1.5),(1.5,5,.5),(2,4,2.0)],[(0,2,2.5)]],
+        [CELL,[(0,7,2.5)],[(0,4,1.0),(1,3,.5),(1.5,2,2.5)],[]]]
+ORDER=[0,1,0,3,2,3,2,1]
 # every boss walks in on its own figure, call then answer, a bar each: region, colour, call and answer as (beat, step, length)
 BOSSES=dict(
  the_city_that_swims=('salt','reed',[(0,0,1.5),(1.5,4,.5),(2,3,2)],[(0,1,1),(1,2,1),(2,0,2)]),
  the_dry_fleet=('salt','bow',[(0,0,.5),(.5,0,.5),(1,4,1),(2,3,.5),(2.5,3,.5),(3,1,1)],[(0,0,.5),(.5,0,.5),(1,5,1),(2,4,2)]),
- debt_collector=('market','bow',[(0,4,.5),(.75,2,.5),(1.5,3,.5),(2.25,0,.5),(3,1,1)],[(0,4,.5),(.75,5,.5),(1.5,6,.5),(2.25,4,1.5)]),
+ debt_collector=('market','bow',[(0,4,1),(1.5,2,1),(2.5,3,.5),(3,1,1)],[(0,4,1),(1.5,5,.5),(2,6,2)]),
  weather_seller=('market','reed',[(0,0,.5),(.5,2,.5),(1,4,.5),(1.5,6,1.5),(3,5,1)],[(0,7,1),(1,5,.5),(1.5,3,.5),(2,1,2)]),
  the_bride_of_thorns=('orchard','voice',[(0,0,.75),(.75,1,.75),(1.5,4,.75),(2.25,6,.75),(3,3,1)],[(0,6,1.5),(1.5,4,1.5),(3,1,1)]),
  the_glasshouse_wolf=('orchard','bow',[(0,0,.5),(.5,3,.5),(1,6,1),(2.5,3,.5),(3,0,1)],[(0,6,.5),(.5,7,.5),(1,3,1.5),(3,1,1)]),
@@ -158,120 +164,117 @@ def tilt(x):
     q=np.fft.rfftfreq(len(x),1/SR); g=1-.40/(1+(q/150)**4)+.28*np.exp(-(np.log2(np.maximum(q,1)/350)/.9)**2); return np.fft.irfft(np.fft.rfft(x,axis=0)*g[:,None],len(x),axis=0)
 def deg(song,d,o=0):
     m=MODES[song['mode']]; return song['root']+m[d%7]+12*(d//7)+12*o
+def near(d): return d if d<4 else d-7                # the tune takes the closer of two roots, so a change of chord is a step and not a leap
+def up(S): return 1 if S['root']<50 else 0          # one octave for a whole part. A tune is never broken to fit
+def fit(fig):
+    """Notes on a strong beat, or held, belong to the chord. Passing notes stay as written."""
+    out=[]
+    for p,s,L in fig:
+        if (p in(0,2) or L>1) and s%7 not in(0,2,4):
+            c=[q for q in(s-1,s+1) if q%7 in(0,2,4)]; s=next((q for q in c if not out or q!=out[-1][1]),c[0])
+        out.append((p,s,L))
+    return out
 def lead(kind,m,d,seed):
-    return dict(reed=reed,pluck=lambda m,d,seed:pluck(m,max(.6,d),.35,seed),viola=lambda m,d,seed:bow(m,d,.006,2200,seed),voice=lambda m,d,seed:voice(m,d+.3,0,seed))[kind](m,d,seed=seed)
+    return dict(reed=reed,pluck=lambda m,d,seed:pluck(m,max(.9,d+.3),.25,seed),viola=lambda m,d,seed:bow(m,d,.006,2200,seed),voice=lambda m,d,seed:voice(m,d+.15,0,seed))[kind](m,d,seed=seed)
 def ambience(kind,mx,sec,seed):
     n=mx.n; r=rng('amb',kind); w=np.stack([r.normal(size=n) for _ in(0,1)],1); X=np.fft.rfft(w,axis=0); fq=np.fft.rfftfreq(n,1/SR)[:,None]
     band=dict(creak=(90,700),wind=(200,1400),leaves=(1800,7000),rain=(1500,9000),hum=(60,260),cave=(50,320),fire=(80,1200))[kind]
     X*=np.exp(-((np.log(fq+1)-np.log(np.sqrt(band[0]*band[1])))/(.5*np.log(band[1]/band[0])))**2); bed=np.fft.irfft(X,n,axis=0); bed/=np.abs(bed).max()
     t=np.arange(n)/n; sw=.55+.25*np.sin(2*np.pi*3*t)+.2*np.sin(2*np.pi*7*t+1); mx.dry+=bed*sw[:,None]*dict(leaves=.12,rain=.16).get(kind,.22)
-    k=dict(creak=14,wind=5,leaves=0,rain=0,hum=2,cave=6,fire=0)[kind]
+    k=dict(creak=5,wind=2,leaves=0,rain=0,hum=0,cave=3,fire=0)[kind]
     for i in range(k): mx.add(creak(1.2+r.random()*1.4,seed*50+i),r.random()*sec,.35,r.random()*1.6-.8,.5)
     if kind in('leaves','rain','fire'):
-        for i in range(90 if kind!='fire' else 60): mx.add(rattle(.05+.05*r.random(),i,.8),r.random()*sec,.12+.14*r.random(),r.random()*2-1,.35)
+        for i in range(40 if kind!='fire' else 24): mx.add(rattle(.05+.05*r.random(),i,.8),r.random()*sec,.12+.14*r.random(),r.random()*2-1,.35)
     if kind in('cave','marsh','rain'):
-        for i in range(28):     # drips: a small wet knock, breath and no tone
+        for i in range(14):     # drips: a small wet knock, breath and no tone
             t2=T(.14); c=700+900*r.random(); mx.add(bp(rng('drip',i).normal(size=t2.size),c*.55,c*1.9,1)*np.exp(-t2*70)*1.4,r.random()*sec,.16+.1*r.random(),r.random()*2-1,.9)
     if kind=='creak':          # the sea, breathing against the hull
-        for i in range(int(sec/7)): d=4+2*r.random(); mx.add(whoosh(d,260,900,i),i*7+r.random()*2,.22,r.random()*1.2-.6,.5)
+        for i in range(int(sec/14)): d=5+2*r.random(); mx.add(whoosh(d,260,900,i),i*14+r.random()*2,.22,r.random()*1.2-.6,.5)
     if kind=='wind':
-        for i in range(int(sec/9)): mx.add(whoosh(5,300,1500,i+40),i*9+r.random()*3,.2,r.random()*1.6-.8,.5)
+        for i in range(int(sec/16)): mx.add(whoosh(5,300,1500,i+40),i*16+r.random()*3,.2,r.random()*1.6-.8,.5)
 def song(job):
-    name,stem=job; S=SONGS[name]; b=60/S['bpm']; bar=4*b; sec=BARS*bar; P=S['prog']+SECOND[name]; mx=Mix(sec); sd=zlib.crc32(name.encode())%97; r=rng(name,stem); feel=S['feel']; h=room(2.8 if name in('under','noon','sun') else 1.9,2.2 if name in('under','noon','sun') else 3.4,3800,name)
+    name,stem=job; S=SONGS[name]; b=60/S['bpm']; bar=4*b; sec=BARS*bar; P=[c for c in S['prog']+SECOND[name] for _ in(0,1)]; mx=Mix(sec); sd=zlib.crc32(name.encode())%97; r=rng(name,stem); feel=S['feel']; big=name in('under','noon','sun'); h=room(2.2 if big else 1.6,3.2 if big else 4.2,3400,name)
     g=1.0
     if stem=='ambience':
         ambience(S['amb'],mx,sec,sd)
     if stem=='drone':
-        for i in range(0,BARS,4): mx.add(bow(deg(S,P[i],-1),bar*4,.002,420,i),i*bar,.32,-.2,.4); mx.add(bow(deg(S,P[i]+4,-1),bar*4,.002,380,i+40),i*bar,.18,.3,.5)
-    if stem=='pulse':
+        for i in range(0,BARS,2): mx.add(bow(deg(S,P[i],-1),bar*2.08,.002,420,i),i*bar,.32,-.2,.35); mx.add(bow(deg(S,P[i]+4,-1),bar*2.08,.002,380,i+40),i*bar,.18,.3,.4)
+    if stem=='pulse':                                 # one drum, one string, one dry seed on the off beat
         for i in range(BARS):
             at=i*bar; d=P[i]
-            pat=dict(sway=[(0,1),(1.5,.45),(2,.7),(3.5,.4)],skip=[(0,1),(.75,.4),(1.5,.6),(2.5,.7),(3.25,.4)],waltzish=[(0,.9),(1.5,.5),(3,.6)],slow=[(0,.9),(2.5,.45)],march=[(0,1),(1,.5),(1.5,.4),(2,.85),(3,.5),(3.5,.45)])[feel]
-            if i>=16 and i%16<8: pat=pat[:2]
+            pat=dict(sway=[(0,1),(2.5,.5)],skip=[(0,1),(1.5,.45),(2.5,.6)],waltzish=[(0,.9),(1.5,.45),(3,.5)],slow=[(0,.9)],march=[(0,1),(2,.7),(3.5,.35)])[feel]
             if i in THIN: pat=[(0,.55)]
-            if i%8==7: pat=pat+[(2.75,.45),(3,.55),(3.25,.6),(3.75,.7)]
-            for k,(p,v) in enumerate(pat): mx.add(drum(.8,100 if k%2 else 82,60 if k%2 else 48,seed=i*9+k),at+p*b+r.normal()*.004,.5*v,-.1+.2*(k%2),.18)
-            for q in range(8):
-                if i in THIN and q%4!=2: continue
-                if feel!='slow' or q%2: mx.add(rattle(.07,i*8+q) if S['lead'] in('pluck','viola') else tap(.12,420+60*(q%3),i*8+q),at+q*b/2+r.normal()*.005,.10+.07*(q%2),.45,.2)
-            for p,o,L in ((0,-1,1.8),(2,-1,1.2),(3.5,-1,.5)): mx.add(pluck(deg(S,d,o),L*b+.3,.55,i),at+p*b,.42,0,.12)
+            elif i%8==7: pat=pat[:1]+[(3,.5),(3.5,.6)]
+            for k,(p,v) in enumerate(pat): mx.add(drum(.8,100 if k%2 else 82,60 if k%2 else 48,seed=i*9+k),at+p*b+r.normal()*.002,.5*v,-.1+.2*(k%2),.14)
+            for q in (1,3) if feel!='slow' else (3,):
+                if i not in THIN: mx.add(rattle(.07,i*8+q) if S['lead'] in('pluck','viola') else tap(.12,420,i*8+q),at+q*b+r.normal()*.003,.13,.45,.15)
+            mx.add(pluck(deg(S,d,-1),1.9*b+.3,.45,i),at,.46,0,.1)
+            if feel!='slow' and i not in THIN: mx.add(pluck(deg(S,d+(4 if i%2 else 0),-1),1.4*b+.2,.5,i+50),at+2*b,.32,0,.1)
     if stem=='melody':
         for i in range(BARS):
-            if i%4==3 and i%16!=15: continue
-            two=i>=16; who=OTHER[name] if two else S['lead']; o=0 if who in('viola','voice') else 1
-            if two and i%16>=14: continue
-            d=P[i]; var=(i//4)%4; cell=CELL if var!=2 else [(0,4,1.0),(1.0,1,1.5),(2.5,2,.5),(3,3,1.0)]
-            if two: cell=CELL2 if i%2==0 else CELL
-            for k,(p,s,L) in enumerate(cell):
-                if i%4==2 and k==3: L=3.5
-                mx.add(lead(who,deg(S,d+s,o),L*b*1.02,i*4+k),i*bar+p*b+r.normal()*.006,.36,.12*np.sin(i),.42)
-            if var in(1,3): mx.add(reed(deg(S,d+2,0),bar*.9,.2,i) if who!='reed' else trem(deg(S,d+4,0),bar*.95,7,i),i*bar,.13,-.45,.5)
-    if stem=='danger':
+            two=i>=16; who=OTHER[name] if two else S['lead']
+            for k,(p,s,L) in enumerate(PHRASE[ORDER[i//4]][i%4]): mx.add(lead(who,deg(S,near(P[i])+s,up(S)),L*b*1.02,i*4+k),i*bar+p*b+r.normal()*.003,.36,0,.32)
+    if stem=='danger':                                # the hunted fights: a shiver on the chord and one low knock
         for i in range(BARS):
-            at=i*bar; d=P[i]
-            for q in (range(8) if i not in THIN else (0,)): mx.add(drum(.45,74,44,1,.15,seed=q),at+q*b/2,.34*(1 if q%4==0 else .55),-.3,.2)
-            mx.add(trem(deg(S,d,0),bar,8+(S['bpm']>100)*3,i),at,.22,-.5,.4); mx.add(trem(deg(S,d+(1 if i%2 else 2),0),bar,9,i+7),at,.16,.5,.4)
-            if i%4==3: mx.add(voice(deg(S,d,-1),bar,1,i),at,.3,0,.7)
+            at=i*bar; d=near(P[i]); mx.add(trem(deg(S,d,up(S)),bar,8,i),at,.22,-.5,.35); mx.add(trem(deg(S,d+4,up(S)),bar,8,i+7),at,.14,.5,.35)
+            if i%2==1 and i not in THIN: mx.add(drum(.6,74,44,1,.15,seed=i),at+3*b,.34,-.3,.2)
     if stem in BOSSES:
         _,who,call,answer=BOSSES[stem]
         for i in range(BARS):
-            at=i*bar; d=P[i//2*2]; two=i>=16; thin=i in THIN
-            for p,v in ((0,1),(1.5,.7),(2,.5),(3.25,.7)) if not thin else ((0,.6),): mx.add(drum(1.0,120,46,1.2,.6,seed=i),at+p*b,.5*v,0,.3)
+            at=i*bar; d=near(P[i]); two=i>=16; thin=i in THIN
+            mx.add(drum(1.0,120,46,1.2,.6,seed=i),at,.5*(.6 if thin else 1),0,.25)     # its step falls with the region's own drum
+            if i%4==3: mx.add(drum(1.0,120,46,1.2,.6,seed=i+40),at+3*b,.3,0,.25)
             if i%8==7: continue                      # it stops to breathe before it comes round again
             fig=call if i%2==0 else answer
             if two: fig=answer if i%2==0 else call   # the second half answers first, in the other voice, over the other harmony
             if thin: fig=[(fig[0][0],fig[0][1],2.0),(2.0,fig[-1][1],2.0)]     # only the bones of it, held
             elif i>=24: fig=[(p,s+(2 if i%4==2 else 0),L) for p,s,L in fig]   # and climbs before it comes home
-            for k,(p,s,L) in enumerate(fig):
-                m=deg(S,d+s,0); m+=12 if m<57 else 0  # up where the tune lives, not under the drums
-                w1='viola' if who=='bow' else who
+            for k,(p,s,L) in enumerate(fit(fig)):
+                m=deg(S,d+s,up(S)); w1='viola' if who=='bow' else who
                 if two and not thin: w1='reed' if w1!='reed' else 'viola'
-                mx.add(lead(w1,m,L*b*1.05,i*5+k),at+p*b,.5,-.15,.35)
-                mx.add(bow(m-12,L*b*1.1,.005,1500,i*5+k),at+p*b,.26,.3,.3)
-                # the same line an octave up from its first bar, breath on bow and bow on breath, so it cuts through the drums
-                mx.add(lead('reed' if who!='reed' else 'viola',m+12,L*b,i*7+k),at+p*b,((.24 if i<8 else .32) if not thin else .12)*(1.8 if stem in DULL else 1),.45,.4)
+                mx.add(lead(w1,m,L*b*1.05,i*5+k),at+p*b,.5,-.12,.28)
+                if L>=1: mx.add(bow(m-12,L*b*1.1,.005,1500,i*5+k),at+p*b,.2,.2,.25)     # weight under the long notes only
+                if stem in DULL: mx.add(lead('reed' if who!='reed' else 'viola',m+12,L*b,i*7+k),at+p*b,.3 if not thin else .12,.35,.3)
     if stem in('hunt','byway'):
         who,call,answer=(HUNT if stem=='hunt' else BYWAY)[name]
         for i in range(BARS):
-            at=i*bar; d=P[i]
-            if i%8==7 or (stem=='byway' and i%4==3): continue
-            up=12 if 8<=i<16 and stem=='byway' and who!='voice' else 0
+            at=i*bar; d=near(P[i])
+            if i%8==7 or i%4==3 and stem=='byway': continue
+            o=up(S)+(1 if 8<=i<16 and stem=='byway' and who!='voice' and S['root']+12*up(S)<56 else 0)
             fig=call if (i%2==0)==(i<16) else answer
             if i in THIN: fig=[(fig[0][0],fig[0][1],2.0),(2.0,fig[-1][1],2.0)]
             elif i>=24: fig=[(p,s+(2 if i%4==1 else 0),L) for p,s,L in fig]
-            for k,(p,s,L) in enumerate(fig):
-                m=deg(S,d+s,0); m+=12 if m<57 else 0; m+=up
-                mx.add(lead('viola' if who=='bow' else who,m,L*b*1.05,i*5+k),at+p*b+r.normal()*.005,.42,-.2,.4)
-                if stem=='hunt': mx.add(lead('reed' if who!='reed' else 'viola',m+(12 if i%16>=8 else -12),L*b,i*9+k),at+p*b,.22,.4,.35)
-            if stem=='byway': mx.add(bow(deg(S,d+4,0),bar*.95,.004,1100,i),at,.14,.4,.5)
-    if stem=='turn':                                  # the second form: the same music with the floor taken up half a step
+            for k,(p,s,L) in enumerate(fit(fig)):
+                m=deg(S,d+s,o); mx.add(lead('viola' if who=='bow' else who,m,L*b*1.05,i*5+k),at+p*b+r.normal()*.003,.42,-.1,.32)
+                if stem=='hunt' and L>=1: mx.add(bow(m-12,L*b,.005,1400,i*9+k),at+p*b,.18,.3,.3)
+    if stem=='turn':                                  # the second form: the same music, driven
         for i in range(BARS):
-            at=i*bar; d=P[i//2*2]; m=deg(S,d,1)
-            for q in range(16) if i not in THIN else range(0,16,4): mx.add(tap(.09,360+(q%4)*80,q),at+q*b/4,.2*(1 if q%4==0 else .55),.6*(-1)**q,.15)
-            for p in (0,.5,1,2,2.5,3,3.5) if i not in THIN else (0,2): mx.add(drum(.5,150,70,1.1,.4,seed=i*7+int(p*2)),at+p*b,.42*(1 if p%1==0 else .6),.2,.25)
-            mx.add(trem(m+(1 if i%2 else 0),bar,13,i),at,.3,-.4,.45); mx.add(trem(m+(8 if i%2 else 7),bar,12,i+9),at,.2,.45,.45)
-            if i%2==1: mx.add(grunt(deg(S,d,-1),b*1.2,i%2,i),at+3*b,.6,0,.6); mx.add(voice(m,b*2,1,i),at+2*b,.3,.1,.7)
+            at=i*bar; d=near(P[i]); thin=i in THIN
+            for q in range(1,8,2) if not thin else (): mx.add(tap(.09,400,q),at+q*b/2,.16,.4*(-1)**(q//2),.12)
+            for p,v in ((0,1),(1,.5),(2,.8),(3,.5)) if not thin else ((0,.7),): mx.add(drum(.5,150,70,1.1,.4,seed=i*7+p),at+p*b,.42*v,.15,.2)
+            mx.add(trem(deg(S,d,up(S)),bar,11,i),at,.26,-.4,.35); mx.add(trem(deg(S,d+4,up(S)),bar,11,i+9),at,.16,.45,.35)
+            if i%8==6: mx.add(voice(deg(S,d,up(S)-1),bar*1.8,1,i),at,.3,.1,.5)
     x=mx.out(h,1.05); x=x if stem=='ambience' else tilt(x)
     if stem not in('ambience','drone','melody'): x=arc(x)
     x=level(x,TUNE_DB.get(name,-20) if stem=='melody' else BOSS_DB[stem] if stem in BOSS_DB else -20.5+BOSS_UP.get(name,0) if stem in BOSSES else dict(ambience=-25,drone=-24,pulse=-22,melody=-20,danger=-22,turn=-24 if name in('marsh','orchard') else -23).get(stem,-20.5),.5 if stem=='ambience' else .8); return write(f'music/{name}_{stem}',x,.74)
 def tune(job):
     name=job; r=rng(name)
     if name=='title':
-        S=dict(root=50,mode='aeo'); b=60/60; prog=[0,5,3,4,0,6,3,4,3,2,5,4,1,3,4,4]; sec=len(prog)*4*b; mx=Mix(sec); h=room(3.4,1.7,3200,name)
+        S=dict(root=50,mode='aeo'); b=60/60; prog=[0,5,3,4,0,6,3,4,3,2,5,4,3,5,6,4]; sec=len(prog)*4*b; mx=Mix(sec); h=room(3.4,1.7,3200,name)
         for i,d in enumerate(prog):
-            at=i*4*b; mx.add(bow(deg(S,d,-1),4*b,.003,520,i),at,.5,-.1,.4); mx.add(voice(deg(S,d+4,-1),4*b,1,i),at,.28,.3,.7); mx.add(drum(1.4,84,38,1.1,.2,i),at,.6,0,.5); mx.add(drum(1.0,70,42,.8,.1,i),at+2.5*b,.32,0,.4)
+            at=i*4*b; n=near(d); mx.add(bow(deg(S,d,-1),4.1*b,.003,520,i),at,.5,-.1,.35); mx.add(voice(deg(S,d+4,-1),4*b,1,i),at,.16,.3,.5); mx.add(drum(1.4,84,38,1.1,.2,i),at,.5,0,.4)
             if i%2==0:
-                for k,(p,s,L) in enumerate(CELL): mx.add(reed(deg(S,d+s,1),L*b*1.1,.2,i*4+k),at+p*b,.34,.15,.6)
-            elif i<8: mx.add(reed(deg(S,d+2,0),3*b,.22,i),at+.5*b,.2,-.3,.6)
+                for k,(p,s,L) in enumerate(CELL): mx.add(reed(deg(S,n+s,0),L*b*1.05,.16,i*4+k),at+p*b,.34,.1,.45)
+            elif i<8: mx.add(reed(deg(S,n+7,0),3*b,.16,i),at,.26,-.1,.45)
             else:
-                for k,(p,s,L) in enumerate(CELL2): mx.add(bow(deg(S,d+s,0),L*b*1.1,.006,1900,i*4+k),at+p*b,.3,-.2,.6)
+                for k,(p,s,L) in enumerate(CELL2): mx.add(bow(deg(S,n+s,0),L*b*1.05,.006,1900,i*4+k),at+p*b,.3,-.1,.45)
     else:   # island: dry, close, unaccompanied plucks and one reed
-        S=dict(root=55,mode='lyd'); b=60/72; sec=32*4*b; mx=Mix(sec); h=room(.7,8,3000,name); prog=[0,4,3,0,5,4,3,4]*2+[3,3,0,0,1,1,4,4]+[0,4,3,0,5,4,3,0]
+        S=dict(root=55,mode='lyd'); b=60/72; sec=32*4*b; mx=Mix(sec); h=room(.7,8,3000,name); prog=[0,4,5,4,0,1,5,4]*2+[5,5,0,0,1,1,4,4]+[0,4,5,4,0,1,4,0]
         for i,d in enumerate(prog):
             at=i*4*b
-            for q,s in enumerate([0,4,7,4,2,4,7,4]): mx.add(pluck(deg(S,d+s-7),1.3,.22,i*8+q),at+q*b/2+r.normal()*.008,.34,-.2+.05*q,.25)
+            for q,s in enumerate([0,4,7,4]): mx.add(pluck(deg(S,near(d)+s-7),1.6,.2,i*8+q),at+q*b+r.normal()*.004,.32,-.2+.08*q,.2)
             if i%4!=3:
-                for k,(p,s,L) in enumerate(CELL): mx.add((reed if 8<=i<16 or i>=24 else lambda m,d,br,sd:pluck(m,d+.6,.15,sd))(deg(S,d+s,0),L*b,.12,i*4+k),at+p*b,.32,.2,.3)
+                for k,(p,s,L) in enumerate(CELL if i%4==0 else [(0,7,3.0)] if i%4==1 else CELL2): mx.add((reed if 8<=i<16 or i>=24 else lambda m,d,br,sd:pluck(m,d+.6,.15,sd))(deg(S,near(d)+s,0),L*b,.12,i*4+k),at+p*b,.32,.2,.25)
     return write(f'music/{name}',level(mx.out(h,1.05),-19 if name=='title' else -17),.82)
 # --- effects -------------------------------------------------------------
 def paper(d,lo,hi,sh=18,seed=0,rough=.5):
@@ -323,7 +326,7 @@ def SFX():
      briar=lay((paper(.35,900,6000,9,14,.95),0,.9),(tap(.1,520,10),.05,.6),(tap(.1,470,11),.11,.5)), orbit=lay(*[(tap(.07,340-14*i,50+i),i*.035,.6) for i in range(5)]), power=lay((voice(43,.7,1,4),0,.7),(drum(.7,80,36,1,.2,8),0,.6),(grunt(50,.5,1,9),.02,.7),(crack(.3,500,2400,9),.04,.7),(knock(.14,640,10),0,.9)),
      die=lay((lay((tear,0,.9),(drum(1.2,95,30,1.2,.5,9),.18,1.1),(paper(.8,300,3000,4,15,.9),.2,.6)),0,1),(crack(.5,450,2600,17),.12,1.1),(grunt(43,.8,1,18),.1,.8),(knock(.2,480,19),.2,.8)), hurt=lay((lay((drum(.4,180,60,1.1,.8,10),0,1.1),(paper(.2,500,3600,14,16),0,.7)),0,1),(crack(.2,500,2400,5),.01,1.0),(knock(.13,520,6),0,.8),(grunt(50,.26,0,7),.03,.9)), page=paper(.28,500,4800,9,17,.8)*.8, travel=lay((tap(.1,240,12),0,.8),(tap(.1,220,13),.22,.7),(tap(.1,250,14),.44,.8)),
      turn=lay((lay((drum(.9,86,44,1,.25,11),0,.9),(drum(.5,100,60,.6,.2,12),.18,.5)),0,1),(knock(.13,560,11),0,.8),(knock(.12,700,12),.18,.7)), enemy_turn=lay((lay((drum(1.0,70,34,1.1,.2,13),0,1),(creak(.8,6),.05,.35)),0,1),(knock(.14,520,8),.0,1.4),(knock(.12,700,9),.17,1.2),(knock(.12,560,19),.3,1.0),(crack(.3,500,2000,10),.05,.8)),
-     win=lay((drum(.9,96,46,1,.4,14),0,1),(drum(.8,110,52,1,.4,15),.32,.9),*[(reed(m,.5 if i<3 else 1.4,.2,20+i),.3+[0,.36,.62,.88][i],.6) for i,m in enumerate([67,62,64,66])],(voice(50,2.0,0,8),.4,.5)),
+     win=lay((drum(.9,96,46,1,.4,14),0,1),(drum(.8,110,52,1,.4,15),.32,.9),*[(reed(m,.5 if i<3 else 1.4,.2,20+i),.3+[0,.36,.62,.88][i],.6) for i,m in enumerate([67,62,64,69])],(voice(50,2.0,0,8),.4,.5)),
      lose=lay((bp(rng('l').normal(size=int(1.8*SR)),200,900)*env(int(1.8*SR),.3,1.3),0,.8),(drum(1.6,70,28,1.3,.3,16),.1,1),(bow(38,2.2,.004,500,9),.2,.6)), relic=lay((tap(.2,190,15),0,.8),(rope(.4,30),.04,.7),(paper(.3,600,4200,10,31,.9),.16,.8),(knock(.12,540,32),.3,.9)), unlock=lay((drum(.8,90,44,1,.3,17),0,.9),(rope(.7,32),.1,.8),(knock(.14,430,33),.42,.9),(knock(.16,560,34),.62,1.0),(paper(.6,500,5200,6,35,.92),.6,.9),(breath(.8,300,2200,36),.6,.7)),
      stolen=lay((whoosh(.5,3000,300,41)[::-1],0,.7),(paper(.4,700,5200,7,42,.95),.05,.8),(grunt(45,.7,1,43),.22,1.0),(drum(.9,120,40,1.1,.5,44),.42,1.1),(knock(.18,700,45),.42,1.0),(paper(.35,900,5600,11,46,.95),.44,.7),(breath(.5,300,1600,47),.5,.6)),
      throw=lay((whoosh(.26,500,3400,48),0,1.0),(paper(.16,900,5200,20,49),.02,.6),(knock(.08,800,50),0,.4)),
@@ -334,7 +337,7 @@ def SFX():
      hit_vesper=lay((whoosh(.24,700,4200,78),0,.9),(drum(.5,150,46,1.1,.6,79),.16,1.0),(crack(.3,700,3600,80),.16,.8),(paper(.2,2400,8000,18,81,.95),.05,.5),(paper(.5,1800,8000,7,82,.9),.18,.5),(snap(.05,5200,83),.155,1.0),(paper(.22,3500,11000,16,84,.7),.16,1.0)),
      hit_maren=lay((creak(.35,83),0,.5),(knock(.09,480,84),.06,1.2),(knock(.12,820,85),.13,1.5),(crack(.16,600,2600,86),.12,1.2),(drum(.3,150,64,.9,.4,87),.13,.8),(snap(.05,2100,88),.125,1.3),(grit(.34,1500,5200,46,89,9),.13,1.5)),
      fire=lay((bp(rng('fi').normal(size=int(2.2*SR)),160,1300)*env(int(2.2*SR),.25,1.4),0,.45),*[(knock(.05+.03*(i%3),700+260*(i%5),90+i),.12*i+.05*(i%4),.5+.1*(i%3)) for i in range(13)]),
-     win_boss=lay(*[(drum(1.1,100,42,1.2,.5,120+i),i*.28,1.0) for i in range(4)],*[(reed(m,.42 if i<5 else 2.0,.2,125+i),.3+i*.3,.55) for i,m in enumerate([50,55,52,54,57,62])],(voice(50,2.8,0,131),.4,.7),(voice(57,2.4,0,132),1.2,.6),(voice(62,1.9,0,133),1.7,.5)),
+     win_boss=lay(*[(drum(1.1,100,42,1.2,.5,120+i),i*.28,1.0) for i in range(4)],*[(reed(m,.42 if i<5 else 2.0,.2,125+i),.3+i*.3,.55) for i,m in enumerate([50,55,52,55,57,62])],(voice(50,2.8,0,131),.4,.7),(voice(57,2.4,0,132),1.2,.6),(voice(62,1.9,0,133),1.7,.5)),
      phase=lay((creak(1.4,9),0,.8),(voice(40,1.6,1,9),0,.8),(drum(1.4,100,30,1.4,.6,18),.5,1.2)), thunder=lay((lp(rng('th').normal(size=int(2.4*SR)),190)*np.exp(-T(2.4)*1.6),0,3.0),(drum(1.4,70,26,1,.4,19),.02,.7)))
 # effects heard many times a fight get other takes: new noise, slightly other size
 TAKES=dict(strike=3,block=3,guard=3,hurt=3,play=3,draw=3,hit_orrin=3,hit_sela=3,hit_yew=3,hit_vesper=3,hit_maren=3,throw=3,tooth=2,die=3,heavy=2,feed=2,stolen=2,star=2,briar=2,hover=3,raise_=2,page=2,burn=2,boss=2,enemy_turn=2)

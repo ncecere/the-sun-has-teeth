@@ -25,7 +25,7 @@ python3 tools/export.py        six packages            tools/smoke.sh           
 
 **The owner**
 1. Sign in to Antigravity in T3 Code's provider settings, so the third reviewer can run.
-2. Listen to every region's music and to the effects once, on speakers. They were measured, never heard. The rule to check by ear is the first one: nothing in them may sound like a bell.
+2. Listen to every region's music and to the effects again, on speakers. The score was rewritten after your first verdict; the new one is measured, not yet heard. The rule to check by ear is the first one: nothing in them may sound like a bell.
 3. Put the demo in front of five people with [PLAYTEST.md](docs/PLAYTEST.md). This closes the part of Gate E that no machine can.
-4. Start the Windows and Linux packages on real machines, and on a Steam Deck.
+4. Play the Windows and Linux packages on real machines, and on a Steam Deck. GitHub's machines start them on every push; no person has.
 5. Clear the title, names and generated pictures ([ledger](docs/PROVENANCE.csv)); then certificates, store account, content survey and price.

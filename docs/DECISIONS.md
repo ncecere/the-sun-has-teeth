@@ -28,6 +28,7 @@ Where the build departs from the brief, or settles something the brief left open
 | The demo keeps separate saves and is offered to the full game once, with confirmation. It only adds. | The player decides, and nothing already earned can be lost. |
 | Headings in Grenze, text in Alegreya Sans, both OFL. | Carved forms that match the cut-paper art, and a body face that stays legible at small sizes. |
 | All sound is synthesised by `tools/build_audio.py`. | Full provenance, one consistent palette, and certainty about the rule below. |
+| One harmony, one tune, few effects. Every part of a region follows the same chords, two bars each; a mood never opens two tunes; the next piece waits for the last to end; at most five effects sound together and small ones give way to blows. | The first person to play it heard conflict and clutter. `tests/sound.gd` holds the playback half of this. |
 | **No bells** in picture, name, writing or sound. No pitched metal at all. | The owner's rule. Wood, skin drums, breath, bowed bass and cloth instead. |
 | Each pilgrim has a second starting deck, a **satchel**, opened by their first finished voyage. It swaps two cards. | A reason to sail the same hero again that is different, not stronger. Not in the demo. |
 | A fresh logbook offers **Begin voyage**, straight into the first fight. | The island means nothing before the first theft. |

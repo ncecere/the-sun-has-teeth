@@ -21,6 +21,7 @@ Nothing in `.tools`, `.venv`, `.godot` or `builds` is committed.
 | Screenshots and film strips | `tools/shots.sh fight road strips1` into `tests/out` |
 | Balance report | `.venv/bin/python tools/sim.py --policy smart --n 40` |
 | Play in a terminal | `tools/play.sh new /tmp/v.json breakwater seed1` |
+| Measure how crowded the music is | `.venv/bin/python tools/audio_busy.py` |
 | Rebuild content, art, sound, store images | `tools/build_content.py`, `build_art.py`, `build_audio.py`, `build_store.py` |
 
 `export.py` writes `export_presets.cfg`, then `builds/<platform>-<full|demo>/` and `builds/MANIFEST.json` (commit, sizes, SHA-256). Development tools, tests, sources and documents are left out of every package; the demo also leaves out later regions' art and music.

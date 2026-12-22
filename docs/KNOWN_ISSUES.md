@@ -2,11 +2,11 @@
 
 **Not tested**
 - No person outside this build has played it. The [playtest protocol](PLAYTEST.md) is written and unused.
-- Windows and Linux packages are built here but have never been started: this machine is a Mac. There is no Steam Deck result.
+- GitHub starts every Windows and Linux package on its own machines, opens each kind of screen and plays a voyage. Those machines have no graphics card and nobody watches. No person has yet played on real Windows or Linux hardware, and there is no Steam Deck result.
 - Sleep and wake, several monitors, Windows display scaling and unplugging a controller while choosing a target have not been tried on real hardware.
 - Music and effects were checked by measurement (loudness, spectrum, peaks), not by a listening panel.
 - The changes made after the ninth and last review round have passed every automated check and have not been scored by a reviewer.
-- Three long notes in the music want a listen first: the Salt Roads melody, the Hanging Market melody and the Night Underneath on the road.
+- The music was rewritten after the first person to play it found it strange and crowded. The new version is measured (`tools/audio_busy.py`: fewer notes, less beating) and its playback rules are tested, but it still needs that person's ears.
 
 **Small and known**
 - Maren clears the first region less often than the others (about nine in ten for a careful bot, against nearly always).
